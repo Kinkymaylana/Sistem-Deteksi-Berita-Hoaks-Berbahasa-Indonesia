@@ -2,7 +2,7 @@
 
 **Agen hibrida untuk mendeteksi berita hoaks berbahasa Indonesia, dengan evaluasi *shortcut learning*.**
 
-Capstone Project mata kuliah **Pengantar Sistem Pintar (PSP) 2026GA**, Magister Ilmu Komputer, Fakultas Ilmu Komputer, Universitas Brawijaya. Dosen pengampu: Dr.Eng. Fitra Abdurrachman Bachtiar, S.T., M.Eng. Dikerjakan oleh **Kelompok 5**.
+**Pengantar Sistem Pintar (PSP)**, Dikerjakan oleh **Kelompok 5**.
 
 Sistem ini membaca sebuah berita (judul dan isi), lalu memberi salah satu dari tiga keputusan: **HOAKS**, **VALID**, atau **PERLU VERIFIKASI**. Keputusan disertai peluang hoaks yang terkalibrasi, alasan, hoaks lama yang mirip, dan penjelasan kata-kata yang paling berpengaruh.
 
