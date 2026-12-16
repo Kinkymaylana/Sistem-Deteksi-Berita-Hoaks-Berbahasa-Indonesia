@@ -391,7 +391,7 @@ Penyebab galat ([`E6_KATA_PENYEBAB_GALAT.csv`](results/anggota_d/E6_KATA_PENYEBA
 | Dokumen | Lokasi |
 |---|---|
 | Folder proyek (proposal, desain teknis, laporan per tahap, slide) | [Google Drive Kelompok 5](https://drive.google.com/drive/folders/1hgdbvI4sKahXzLR-TY0mFeUbIYye2bG6?usp=sharing) |
-| Laporan evaluasi dan pengujian (Tahap 4, draf) | [`dokumentasi/4. Laporan Evaluasi dan Pengujian Sistem.docx`](dokumentasi/) |
+| Laporan evaluasi dan pengujian (Revisi) | [`dokumentasi/4. Laporan Evaluasi dan Pengujian Sistem.docx`](dokumentasi/) |
 | Detail notebook dan hasil per anggota | [`notebooks/anggota_a/`](notebooks/anggota_a/README.md), [`notebooks/anggota_b/`](notebooks/anggota_b/README.md), [`results/anggota_a/`](results/anggota_a/README.md), [`results/anggota_b/`](results/anggota_b/README.md) |
 | Detail evaluasi Anggota D (D1–D6) | [`scripts/anggota_d/README.md`](scripts/anggota_d/README.md) |
 | Detail prototipe | [`prototipe/anggota_c/README.md`](prototipe/anggota_c/README.md) |

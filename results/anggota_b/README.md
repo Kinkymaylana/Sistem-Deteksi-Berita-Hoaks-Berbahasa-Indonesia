@@ -58,7 +58,7 @@ Kategori: **K1** penanda sumber/format (nama portal, label eksplisit seperti "sa
 
 | LinearSVM, bobot eksak | K1 | K2 | K3 (kata isi saja) | Skor *shortcut* |
 |---|---|---|---|---|
-| mentah | 39,1% | 3,0% | 57,9% (33,1%) | 0,421 [0,402; 0,440] |
+| mentah | 39,1% | 3,0% | 57,9% (33,1%) | 0,421 [0,402; 0,441] |
 | bersih | 3,7% | 4,1% | 92,2% (48,6%) | 0,078 [0,063; 0,095] |
 
-Model yang dijelaskan dilatih ulang dengan konfigurasi B1. LinearSVM (mentah 0,997051, bersih 0,993256) dan ComplementNB bersih (0,974802) sama persis dengan B1. ComplementNB mentah menghasilkan 0,978635, sedikit berbeda dari 0,979047 di `B1_TUNING_RESULTS_V31.csv`; konfigurasi yang sama yang dijalankan langsung dari CSV juga menghasilkan 0,978635. Selisih ini tidak memengaruhi E5.
+Model yang dijelaskan dilatih ulang dengan konfigurasi B1 dan mengulang macro-F1 VALIDASI B1 persis: LinearSVM mentah 0,997051 dan bersih 0,993256, ComplementNB mentah 0,979047 dan bersih 0,974802 (`B1_TUNING_RESULTS_V31.csv`). Skrip mencatat hasil pengecekan ini di `E5_METADATA.json` (`cek_b1`).

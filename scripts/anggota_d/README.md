@@ -263,6 +263,29 @@ Waktu jalan sekitar 4 menit di CPU. Skrip berhenti jika SHA-256 dataset bukan V3
 **Temuan utama (VALIDASI):**
 - Dengan pengaturan makalah, LinearSVM kelompok melampaui model mereka. Akurasinya 0,998 vs 0,90 (GRU, Rachmawati), 0,991 vs 0,941 (IndoBERT, Tobing), dan 1,000 vs 0,952 (CNN, Hati, prosedur oversampling yang sama).
 - Di setiap setup, teks bersih menurunkan skor LinearSVM 0,004–0,005: sebagian skor memang berasal dari penanda sumber.
-- *Oversampling* sebelum split membuat 42% baris uji juga ada di data latih. Akibatnya, skor naik (SVM 0,9973 → 0,9999; NB 0,9831 → 0,9896).
+- *Oversampling* sebelum split membuat 42% baris uji juga ada di data latih. Akibatnya, skor naik (SVM 0,9973 → 0,9997; NB 0,9833 → 0,9899).
 - Dengan data latih kecil (1.822 baris, setup S2), macro-F1 SVM pada teks bersih 0,986 ± 0,002 (10 seed). Angka ini tidak bisa langsung dibandingkan dengan S0, karena evaluasinya memakai VALIDASI yang diseimbangkan.
+
+## D6. E6 uji lintas dataset eksternal
+
+**Skrip:** `scripts/anggota_d/d6_e6_lintas_dataset.py`. **Notebook Colab:** `notebooks/anggota_d/D6_E6_Lintas_Dataset.ipynb`. **Hasil:** `results/anggota_d/E6_*`.
+
+Protokol mengikuti Desain Tahap 2 subbab 2.4.4. Model diuji tanpa latih ulang pada *Indonesian Hoax News Detection Dataset* (Rahutomo, Yanuar, Asmara; Mendeley Data 2018, doi 10.17632/p3hfgr5j3m.1), berkas `600 news with valid hoax label.csv`. Dataset ini tidak dipakai untuk pelatihan, pemilihan hyperparameter, atau kalibrasi, dan **tidak di-commit** ke repo (unduh dari Mendeley, simpan di Drive kelompok).
+
+| Yang diuji | Teks | Keterangan |
+|---|---|---|
+| ComplementNB α = 0,1 dan LinearSVM C = 1 (konfigurasi B1, model E1) | Mentah dan bersih | Dilatih ulang di LATIH; cek konsistensi dengan B1 di VALIDASI |
+| `LinearSVM_calibrated_v31.joblib` (model beku agen) | Bersih | Ambang 0,5 (dasar H9) dan ambang biaya 2/7 |
+| Agen utuh (`load_default_agent`) | Input asli | *Coverage*, galat, kerugian harapan dengan C_FN = 5 |
+
+```bash
+python scripts/anggota_d/d6_e6_lintas_dataset.py --dataset /path/DATASET_V3_1_KANDIDAT_OPERASIONAL.csv \
+  --eksternal "/path/600 news with valid hoax label.csv" --outdir results/anggota_d
+```
+
+- Teks eksternal dibersihkan dengan `src/preprocess.clean_text` (V3.1), sama dengan aplikasi.
+- Encoding dan pemisah CSV dideteksi otomatis; kolom label dicari dari nilainya (Valid/Hoax). Jika gagal, isi `--text-col` dan `--label-col`.
+- **Irisan dengan LATIH** dikeluarkan dari evaluasi utama: cosine TF-IDF ≥ 0,90 (ambang `find_similar`) atau ≥ 50% rangkaian 5 kata sama dengan satu berita LATIH (menangkap salinan terpotong). Evaluasi dengan semua berita tetap dilaporkan sebagai sensitivitas.
+- Target H9: macro-F1 model beku ≥ 0,75 dengan CI 95% bootstrap. Mentah vs bersih diuji dengan `paired_bootstrap_test`.
+- Waktu jalan sekitar 1–2 menit di CPU. UJI tidak dibaca; file model beku hanya dibaca.
 

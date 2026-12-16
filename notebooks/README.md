@@ -2,7 +2,7 @@
 
 **Agen hibrida untuk mendeteksi berita hoaks berbahasa Indonesia, dengan evaluasi *shortcut learning*.**
 
-Capstone Project mata kuliah **Pengantar Sistem Pintar (PSP) 2026GA**, Magister Ilmu Komputer, Fakultas Ilmu Komputer, Universitas Brawijaya. Dosen pengampu: Dr.Eng. Fitra Abdurrachman Bachtiar, S.T., M.Eng. Dikerjakan oleh **Kelompok 5**.
+**Pengantar Sistem Pintar (PSP)**, Dikerjakan oleh **Kelompok 5**.
 
 Sistem ini membaca sebuah berita (judul dan isi), lalu memberi salah satu dari tiga keputusan: **HOAKS**, **VALID**, atau **PERLU VERIFIKASI**. Keputusan disertai peluang hoaks yang terkalibrasi, alasan, hoaks lama yang mirip, dan penjelasan kata-kata yang paling berpengaruh.
 
@@ -41,8 +41,9 @@ Semua angka berasal dari file di folder [`results/`](results/). Metrik utama ada
 | Setelah pembersihan V3.1, penanda sumber **tidak lagi** memengaruhi SVM secara signifikan | selisih mentah − bersih 0,0013, p = 0,113 | [`D4_UJI_SIGNIFIKANSI.csv`](results/anggota_d/D4_UJI_SIGNIFIKANSI.csv) |
 | Ada pergeseran waktu | SVM 0,995 (2021) → **0,983** (2022–2023) | [`D4_UJI_RINGKASAN.csv`](results/anggota_d/D4_UJI_RINGKASAN.csv) |
 | Agen hampir tidak pernah menuduh berita asli | **2 dari 2.087** berita asli di UJI; ECE 0,0023; ~20 ms per berita | [`D4_UJI_RINGKASAN.csv`](results/anggota_d/D4_UJI_RINGKASAN.csv) |
+| Di dataset lain (600 berita Mendeley), semua model **turun mendekati tebakan acak** | model agen macro-F1 **0,532** (target 0,75), AUC 0,54 | [`E6_RINGKASAN.csv`](results/anggota_d/E6_RINGKASAN.csv) |
 
-**Kesimpulan singkat:** model sebagian memakai panjang, gaya, dan topik sebagai jalan pintas, tetapi sebagian besar kemampuannya tetap berasal dari isi (macro-F1 0,96–0,98 setelah panjang dikontrol). *Shortcut* penanda sumber sebagian besar tertutup oleh pembersihan V3.1 (porsinya di kata pemicu SVM turun dari 39% ke 4%, E5). Keterbatasan terbesarnya adalah label yang identik dengan sumber berita.
+**Kesimpulan singkat:** di dalam dataset utama, model sebagian memakai panjang, gaya, dan topik sebagai jalan pintas, tetapi tetap mencapai macro-F1 0,96–0,98 setelah panjang dikontrol. *Shortcut* penanda sumber sebagian besar tertutup oleh pembersihan V3.1 (porsinya di kata pemicu SVM turun dari 39% ke 4%, E5). Namun di dataset lain (E6), semua model turun ke macro-F1 0,44–0,55, mendekati tebakan acak. Artinya skor tinggi di dataset utama **tidak bisa dibaca sebagai kemampuan memeriksa kebenaran isi**: model terutama membedakan gaya tulisan dan topik kedua sumber. Keterbatasan terbesarnya adalah label yang identik dengan sumber berita.
 
 ---
 
@@ -52,7 +53,7 @@ Semua angka berasal dari file di folder [`results/`](results/). Metrik utama ada
 |---|---|---|---|
 | 1 | Sejauh mana model memakai isi berita dibanding *shortcut*? | Sebagian memakai *shortcut*. Fitur gaya saja 0,956, jumlah kata saja 0,947, judul saja (SVM) 0,998. Setelah panjang dikontrol, model tetap 0,96–0,98 | E3, E4, judul saja |
 | 2 | Bagaimana penghapusan indikator *shortcut* memengaruhi performa? | Di UJI, NB turun signifikan (0,008), SVM tidak (0,001; p = 0,113) | E1 (VALIDASI dan UJI) |
-| 3 | Bagaimana generalisasi temporal dibanding split acak? | SVM turun dari 0,995 (2021) ke 0,983 (2022–2023), terutama karena menuduh 62 berita Kompas yang lebih baru | E2 + UJI temporal |
+| 3 | Bagaimana generalisasi temporal dibanding split acak? | Lintas waktu: SVM turun dari 0,995 (2021) ke 0,983 (2022–2023), terutama karena menuduh 62 berita Kompas yang lebih baru. Lintas dataset: model agen turun ke 0,532 pada 600 berita Mendeley | E2 + UJI temporal, E6 |
 | 4 | Fitur linguistik apa yang paling memengaruhi prediksi? | Pada teks mentah, 39% bobot kata pemicu SVM berasal dari penanda sumber ("salah", "cnn", "baca juga"). Pada teks bersih tinggal 4% (penanda + gaya 8%), tetapi hampir separuh bobot dipegang kata fungsi dan kata pelaporan ("yang", "itu", "dalam", "kata") yang mencerminkan gaya penulisan media. Sisa jejak situs cek fakta: "sumber", "narasi", "penjelasan" | E5 (VALIDASI, 300 berita), E4 |
 
 ---
@@ -127,7 +128,7 @@ Sistem dibangun sebagai **agen tunggal dengan arsitektur hibrida empat lapisan**
 ```
 .
 ├── README.md                      ← dokumen ini
-├── dokumentasi/                   ← laporan evaluasi (Tahap 4) dan ringkasan anggota
+├── dokumentasi/                   ← laporan evaluasi (Tahap 4, revisi akhir) dan ringkasan anggota
 ├── notebooks/                     ← notebook Google Colab per anggota
 │   ├── anggota_a/                 ← EDA, pembersihan V3.1 (A2), kesetaraan preprocessing (A3), E3, E4
 │   ├── anggota_b/                 ← statistik token, fine-tuning IndoBERT (B4, B5), E5 kata pemicu
@@ -136,7 +137,7 @@ Sistem dibangun sebagai **agen tunggal dengan arsitektur hibrida empat lapisan**
 ├── scripts/                       ← skrip Python yang dipanggil notebook
 │   ├── anggota_a/                 ← a5_e4_kontrol_panjang.py
 │   ├── anggota_b/                 ← e5_kata_pemicu.py (dijalankan Anggota D)
-│   └── anggota_d/                 ← d1 verifikasi, d2 kunci UJI, d3 evaluasi agen, d4 UJI final, d5 apple-to-apple
+│   └── anggota_d/                 ← d1 verifikasi, d2 kunci UJI, d3 evaluasi agen, d4 UJI final, d5 apple-to-apple, d6 lintas dataset (E6)
 ├── prototipe/anggota_c/           ← prototipe agen dan aplikasi
 │   ├── app/app.py                 ← aplikasi Streamlit
 │   ├── src/                       ← agent, reactive, preprocess, explain, batch, evaluate, uji_lock
@@ -215,6 +216,7 @@ Eksperimen dijalankan di **Google Colab** dengan dataset V3.1 dari Drive. Buka n
 | Evaluasi agen di VALIDASI | `notebooks/anggota_d/D3_Evaluasi_Agen.ipynb` | `results/anggota_d/D3_*` |
 | Pembekuan dan UJI final | `notebooks/anggota_d/D4_UJI_Final.ipynb` | `results/anggota_d/D4_*`, `uji_log.csv` |
 | Apple-to-apple dengan penelitian sebelumnya | `notebooks/anggota_d/D5_Apple_to_Apple.ipynb` (memanggil `scripts/anggota_d/d5_apple_to_apple.py`) | `results/anggota_d/D5_*` |
+| E6 lintas dataset eksternal | `notebooks/anggota_d/D6_E6_Lintas_Dataset.ipynb` (memanggil `scripts/anggota_d/d6_e6_lintas_dataset.py`; butuh CSV Mendeley) | `results/anggota_d/E6_*` |
 
 Skrip B dijalankan dari root repo dengan `PYTHONPATH` diarahkan ke prototipe. Nilai bawaan `--data` dan `--text-col` masih V3, jadi selalu isi keduanya. Gunakan `--nb-alpha 0.1` untuk ComplementNB hasil tuning:
 
@@ -295,11 +297,11 @@ Semua penyetelan dan eksperimen dilakukan di LATIH dan VALIDASI. Konfigurasi dib
 
 | Model, metode | Teks | K1 penanda sumber | K2 gaya | K3 kata lain (kata isi saja) | Skor *shortcut* K1+K2 [CI 95%] |
 |---|---|---|---|---|---|
-| LinearSVM, bobot eksak | mentah | 39,1% | 3,0% | 57,9% (33,1%) | 0,421 [0,402; 0,440] |
+| LinearSVM, bobot eksak | mentah | 39,1% | 3,0% | 57,9% (33,1%) | 0,421 [0,402; 0,441] |
 | LinearSVM, bobot eksak | bersih | 3,7% | 4,1% | 92,2% (48,6%) | 0,078 [0,063; 0,095] |
-| LinearSVM, LIME | mentah | 5,0% | 1,7% | 93,2% (75,5%) | 0,068 [0,056; 0,080] |
+| LinearSVM, LIME | mentah | 5,0% | 1,8% | 93,2% (75,3%) | 0,068 [0,056; 0,080] |
 | LinearSVM, LIME | bersih | 1,0% | 2,6% | 96,4% (58,8%) | 0,036 [0,026; 0,048] |
-| ComplementNB, bobot eksak | mentah | 9,8% | 3,2% | 87,0% (84,6%) | 0,130 [0,114; 0,148] |
+| ComplementNB, bobot eksak | mentah | 9,9% | 3,1% | 87,0% (84,7%) | 0,130 [0,114; 0,148] |
 | ComplementNB, bobot eksak | bersih | 2,1% | 3,2% | 94,7% (92,1%) | 0,053 [0,041; 0,067] |
 
 Pembersihan menurunkan skor *shortcut* di semua baris (paired bootstrap, p < 0,001). Target H8 (K3 > 60% pada teks bersih) tercapai. Namun K3 juga memuat kata fungsi seperti "yang", "itu", "dalam"; jika hanya kata isi yang dihitung, LinearSVM bersih tinggal 48,6%. LIME dan bobot eksak hanya berbagi sekitar sepertiga kata (Jaccard 0,21 mentah, 0,31 bersih).
@@ -335,7 +337,23 @@ Agen utuh di UJI: *coverage* 0,984, ECE 0,0023, latensi p50 20 ms / p95 29 ms (C
 
 **Catatan:** ECE LinearSVM *baseline* (sekitar 0,21–0,26) memakai sigmoid dari skor SVM yang tidak dikalibrasi, sehingga tidak bermakna sebagai ukuran kalibrasi.
 
-### 8.3 Prototipe
+### 8.3 Dataset eksternal (E6, 600 berita Mendeley)
+
+Sumber: [`E6_RINGKASAN.csv`](results/anggota_d/E6_RINGKASAN.csv), [`E6_MENTAH_VS_BERSIH.csv`](results/anggota_d/E6_MENTAH_VS_BERSIH.csv), [`E6_AGEN.csv`](results/anggota_d/E6_AGEN.csv). Model diuji tanpa latih ulang pada 599 berita (228 hoaks; 1 berita yang juga ada di LATIH dikeluarkan).
+
+| Model | Teks | VALIDASI | Eksternal [CI 95%] | AUC | Prediksi HOAKS |
+|---|---|---|---|---|---|
+| ComplementNB | mentah / bersih | 0,979 / 0,975 | 0,440 [0,401; 0,477] / 0,441 [0,402; 0,480] | 0,53 / 0,54 | 71% / 71% |
+| LinearSVM | mentah / bersih | 0,997 / 0,993 | 0,526 [0,487; 0,564] / 0,553 [0,515; 0,594] | 0,53 / 0,54 | 54% / 49% |
+| LinearSVM terkalibrasi (model agen), ambang 0,5 | bersih | 0,993 | **0,532** [0,493; 0,573] | 0,54 | 55% |
+
+Porsi hoaks sebenarnya 38%. H9 (macro-F1 ≥ 0,75) **tidak terpenuhi**. LinearSVM bersih sedikit lebih baik daripada mentah (selisih 0,028, CI [0,010; 0,048]), sesuai dugaan bahwa penanda sumber tidak membantu di luar dataset utama. Agen utuh menolak 16,5% berita (UJI: 1,6%), tetapi tetap salah menuduh 191 berita asli; kerugian harapannya 1,37 per berita (UJI: 0,030). ECE model agen 0,365 (UJI: 0,0023).
+
+Penyebab galat ([`E6_KATA_PENYEBAB_GALAT.csv`](results/anggota_d/E6_KATA_PENYEBAB_GALAT.csv)): berita asli dituduh hoaks karena kata "hoax", "beredar", "foto", "anda" dan topik kesehatan ("kanker", "darah", "stroke"), yang di data latih khas TurnBackHoax. Hoaks lolos karena kata fungsi "itu", "yang", "dalam", "dan", pola yang sama dengan temuan E5: model menganggap gaya tulisan berita sebagai tanda VALID.
+
+![E6 lintas dataset](results/anggota_d/E6_LINTAS_DATASET.png)
+
+### 8.4 Prototipe
 
 | Pengujian | Hasil | Sumber |
 |---|---|---|
@@ -349,7 +367,7 @@ Agen utuh di UJI: *coverage* 0,984, ECE 0,0023, latensi p50 20 ms / p95 29 ms (C
 
 1. **Label identik dengan sumber.** Semua hoaks berasal dari TurnBackHoax, dan semua berita asli dari tiga media. Model bisa belajar gaya sumber, bukan kebenaran isi.
 2. **Hoaks berupa ringkasan klaim dari situs cek fakta**, bukan hoaks yang beredar langsung di media sosial. Kinerja pada hoaks "liar" belum diuji.
-3. **Generalisasi lintas dataset belum diuji.** E6 (dataset eksternal Mendeley, 600 berita) masih direncanakan.
+3. **Model tidak tergeneralisasi ke dataset lain.** Pada 600 berita Mendeley (E6), macro-F1 turun ke 0,44–0,55. Kedua kelas di dataset itu ditulis sebagai berita dan membahas topik yang sama, sehingga petunjuk gaya dan topik yang dipelajari model tidak berlaku. Agen ini hanya layak dipakai untuk teks yang mirip data latihnya.
 4. **E5 dijalankan di VALIDASI, bukan UJI** seperti rencana, karena UJI sudah dikunci. Kategori kata ditetapkan dengan daftar kata oleh peneliti. Pemeriksaan manual 50 kata tersering oleh dua anggota, yang ada di protokol, tidak dilakukan atas keputusan kelompok. Huruf kapital dan tanda baca berulang tidak terukur karena hilang saat tokenisasi.
 5. **Kalibrasi IndoBERT gagal** (ECE 0,155), sehingga agen memakai LinearSVM.
 6. **Aturan bahasa** menahan sekitar 1% teks berbahasa Indonesia, termasuk hoaks yang sebenarnya sudah ditebak benar.
@@ -373,12 +391,12 @@ Agen utuh di UJI: *coverage* 0,984, ECE 0,0023, latensi p50 20 ms / p95 29 ms (C
 | Dokumen | Lokasi |
 |---|---|
 | Folder proyek (proposal, desain teknis, laporan per tahap, slide) | [Google Drive Kelompok 5](https://drive.google.com/drive/folders/1hgdbvI4sKahXzLR-TY0mFeUbIYye2bG6?usp=sharing) |
-| Laporan evaluasi dan pengujian (Tahap 4, draf) | [`dokumentasi/4. Laporan Evaluasi dan Pengujian Sistem.docx`](dokumentasi/) |
+| Laporan evaluasi dan pengujian (Tahap 4, revisi 17 Des 2026: hasil UJI, D5, E5, E6) | [`dokumentasi/4. Laporan Evaluasi dan Pengujian Sistem.docx`](dokumentasi/) |
 | Detail notebook dan hasil per anggota | [`notebooks/anggota_a/`](notebooks/anggota_a/README.md), [`notebooks/anggota_b/`](notebooks/anggota_b/README.md), [`results/anggota_a/`](results/anggota_a/README.md), [`results/anggota_b/`](results/anggota_b/README.md) |
-| Detail evaluasi Anggota D (D1–D4) | [`scripts/anggota_d/README.md`](scripts/anggota_d/README.md) |
+| Detail evaluasi Anggota D (D1–D6) | [`scripts/anggota_d/README.md`](scripts/anggota_d/README.md) |
 | Detail prototipe | [`prototipe/anggota_c/README.md`](prototipe/anggota_c/README.md) |
 
 ### Sitasi dataset
 
 - Dataset dasar: *Indonesian Fact and Hoax Political News*, Kaggle (linkgish). https://www.kaggle.com/datasets/linkgish/indonesian-fact-and-hoax-political-news
-- Dataset eksternal yang direncanakan untuk E6: F. Rahutomo, I. Yanuar, dan R. A. Asmara, *Indonesian Hoax News Detection Dataset*, Mendeley Data, 2018, doi: 10.17632/p3hfgr5j3m.1.
+- Dataset eksternal E6: F. Rahutomo, I. Yanuar, dan R. A. Asmara, *Indonesian Hoax News Detection Dataset*, Mendeley Data, 2018, doi: 10.17632/p3hfgr5j3m.1.

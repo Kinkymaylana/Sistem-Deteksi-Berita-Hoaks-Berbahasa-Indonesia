@@ -308,7 +308,29 @@
   ],
   "aturan_bigram": "bigram masuk K1 jika frasa navigasi atau memuat kata K1, lalu K2, selain itu K3"
  },
- "catatan_konsistensi": "Model dilatih ulang dengan konfigurasi B1. LinearSVM mentah dan bersih serta ComplementNB bersih mengulang angka B1 persis. ComplementNB mentah 0,978635, sedangkan B1_TUNING_RESULTS_V31.csv mencatat 0,979047; konfigurasi B1 yang dijalankan ulang langsung dari CSV V3.1 (pandas) juga menghasilkan 0,978635. Selisih ini tidak memengaruhi E5 karena tidak ada klaim kinerja di sini.",
+ "cek_b1": {
+  "ComplementNB_mentah": {
+   "b1": 0.979047,
+   "ulang": 0.979047,
+   "sama": true
+  },
+  "LinearSVM_mentah": {
+   "b1": 0.997051,
+   "ulang": 0.997051,
+   "sama": true
+  },
+  "ComplementNB_bersih": {
+   "b1": 0.974802,
+   "ulang": 0.974802,
+   "sama": true
+  },
+  "LinearSVM_bersih": {
+   "b1": 0.993256,
+   "ulang": 0.993256,
+   "sama": true
+  }
+ },
+ "catatan_konsistensi": "Semua model yang dijelaskan mengulang macro-F1 VALIDASI B1 persis (B1_TUNING_RESULTS_V31.csv).",
  "keterbatasan": [
   "Huruf kapital dan tanda baca berulang (K2) hilang saat tokenisasi TF-IDF",
   "Kategori ditetapkan dengan daftar kata oleh peneliti; pemeriksaan manual 50 kata oleh dua anggota (protokol 2.7.2) tidak dilakukan atas keputusan kelompok",

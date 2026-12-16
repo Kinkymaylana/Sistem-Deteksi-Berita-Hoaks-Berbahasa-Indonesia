@@ -62,6 +62,17 @@ from src.explain import lime_explanation  # noqa: E402
 SHA_V31 = "a790c0a6175455f385529f98a48dbd5ee8d939805494168ad698bd56343bb295"
 SEED, N_PER_KELAS, TOP_K, LIME_SAMPLES, N_BOOT = 42, 150, 10, 1000, 1000
 B1_SVM_BERSIH = 0.993256   # cek konsistensi: SVM bersih harus mengulang B1
+# macro-F1 VALIDASI B1 (results/anggota_b/B1_TUNING_RESULTS_V31.csv), untuk dicatat di metadata
+B1_VALIDASI = {"ComplementNB_mentah": 0.979047, "LinearSVM_mentah": 0.997051,
+               "ComplementNB_bersih": 0.974802, "LinearSVM_bersih": 0.993256}
+
+
+def catatan_konsistensi(cek_b1: dict) -> str:
+    beda = [f"{k} {v['ulang']:.6f} vs B1 {v['b1']:.6f}" for k, v in cek_b1.items() if not v["sama"]]
+    if not beda:
+        return "Semua model yang dijelaskan mengulang macro-F1 VALIDASI B1 persis (B1_TUNING_RESULTS_V31.csv)."
+    return ("Model mengulang macro-F1 VALIDASI B1 persis, kecuali " + "; ".join(beda) + ". Selisih sekecil ini "
+            "dapat muncul karena perbedaan lingkungan numerik dan tidak memengaruhi E5, karena E5 tidak membuat klaim kinerja.")
 
 # ---------------- Kategori kata (Tabel 1.5 Desain Tahap 2, subbab 2.7.2) ----------------
 # K1 penanda sumber dan format: nama portal pada dateline, label eksplisit,
@@ -236,6 +247,7 @@ def main() -> None:
     rinci.to_csv(out / "E5_KATA_PEMICU_PER_BERITA.csv", index=False)
 
     assert abs(cek["LinearSVM_bersih"] - B1_SVM_BERSIH) < 1e-6, f"SVM bersih tidak sama dengan B1: {cek['LinearSVM_bersih']}"
+    cek_b1 = {k: {"b1": v, "ulang": cek[k], "sama": bool(abs(cek[k] - v) < 1e-6)} for k, v in B1_VALIDASI.items()}
 
     # ---------------- Ringkasan per model x kondisi x metode ----------------
     rng = np.random.RandomState(SEED)
@@ -326,11 +338,8 @@ def main() -> None:
                                     "angka": "semua token berupa angka", "isi": "sisanya"},
                      "meragukan": sorted(MERAGUKAN),
                      "aturan_bigram": "bigram masuk K1 jika frasa navigasi atau memuat kata K1, lalu K2, selain itu K3"},
-        "catatan_konsistensi": ("Model dilatih ulang dengan konfigurasi B1. LinearSVM mentah dan bersih serta "
-                                "ComplementNB bersih mengulang angka B1 persis. ComplementNB mentah 0,978635, "
-                                "sedangkan B1_TUNING_RESULTS_V31.csv mencatat 0,979047; konfigurasi B1 yang dijalankan "
-                                "ulang langsung dari CSV V3.1 (pandas) juga menghasilkan 0,978635. Selisih ini tidak "
-                                "memengaruhi E5 karena tidak ada klaim kinerja di sini."),
+        "cek_b1": cek_b1,
+        "catatan_konsistensi": catatan_konsistensi(cek_b1),
         "keterbatasan": ["Huruf kapital dan tanda baca berulang (K2) hilang saat tokenisasi TF-IDF",
                          "Kategori ditetapkan dengan daftar kata oleh peneliti; pemeriksaan manual 50 kata oleh dua anggota (protokol 2.7.2) tidak dilakukan atas keputusan kelompok",
                          "IndoBERT tidak dianalisis (butuh GPU)"],

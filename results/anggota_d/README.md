@@ -53,8 +53,8 @@ Dibuat oleh `scripts/anggota_d/d6_e6_lintas_dataset.py` (notebook `notebooks/ang
 
 | Model (599 berita, 1 irisan dikeluarkan) | Teks | Macro-F1 eksternal [CI 95%] | VALIDASI |
 |---|---|---|---|
-| ComplementNB | mentah / bersih | 0,441 / 0,441 | 0,979 / 0,975 |
-| LinearSVM | mentah / bersih | 0,524 / 0,552 | 0,997 / 0,993 |
+| ComplementNB | mentah / bersih | 0,440 / 0,441 | 0,979 / 0,975 |
+| LinearSVM | mentah / bersih | 0,526 / 0,553 | 0,997 / 0,993 |
 | Model agen (LinearSVM + Platt), ambang 0,5 | bersih | **0,532** [0,493; 0,573] | 0,993 |
 
-H9 (macro-F1 ≥ 0,75) tidak terpenuhi; AUC semua model 0,53–0,54. Model E1 yang dilatih ulang mengulang B1 di VALIDASI (SVM mentah 0,997051 dan bersih 0,993256; NB bersih 0,974802).
+H9 (macro-F1 ≥ 0,75) tidak terpenuhi; AUC semua model 0,53–0,54. Model E1 yang dilatih ulang mengulang B1 di VALIDASI persis (SVM mentah 0,997051 dan bersih 0,993256; NB mentah 0,979047 dan bersih 0,974802).

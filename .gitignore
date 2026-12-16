@@ -31,6 +31,7 @@ desktop.ini
 
 # --- Dataset (terlalu besar; unduh dari Google Drive, lihat README.md bagian 3) ---
 DATASET_*.csv
+*valid hoax label*.csv
 prototipe/anggota_c/data/*.csv
 
 # --- Arsip hasil Colab (isi zip diekstrak dulu ke results/, zip-nya tidak di-commit) ---
