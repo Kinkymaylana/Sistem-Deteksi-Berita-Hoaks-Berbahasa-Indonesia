@@ -1,0 +1,55 @@
+// Alur metodologi eksperimen - Kelompok 5 PSP 2026GA
+// Render: dot -Tpng -Gdpi=170 metodologi_eksperimen.dot -o metodologi_eksperimen.png
+digraph metodologi {
+  graph [rankdir=TB, fontname="Inter", fontsize=14, nodesep=0.25, ranksep=0.42, bgcolor="white", pad=0.3, newrank=true, compound=true];
+  node  [fontname="Inter", fontsize=11, shape=box, style="rounded,filled", fillcolor="white", color="#5f6b7a", penwidth=1.2, margin="0.14,0.06"];
+  edge  [fontname="Inter", fontsize=10, color="#5f6b7a", arrowsize=0.7, penwidth=1.1];
+
+  DATA [label=<<b>Dataset V3.1</b>: 29.189 berita dari 4 sumber, SHA-256 a790c0a6…>, fillcolor="#eef1f5"];
+
+  subgraph cluster_split { label=<<b>Pembagian data</b>>; labeljust=r; labelloc=b; style="rounded,filled"; fillcolor="#f6f8fa"; color="#c9d1d9";
+    RS [label=<<b>random_split</b> (acak berstrata)<br/><font point-size="10">LATIH 23.351 · VALIDASI 2.919 · UJI 2.919</font>>];
+    TM [label=<<b>temporal_main</b> (Kompas + TurnBackHoax)<br/><font point-size="10">LATIH ≤2020 · VALIDASI 2021 · UJI 2022–2023</font>>];
+  }
+
+  subgraph cluster_dev { label=<<b>Pengembangan</b>: latih di LATIH, nilai di VALIDASI>; labeljust=r; labelloc=b; style="rounded,filled"; fillcolor="#f6f8fa"; color="#c9d1d9";
+    B1 [label=<<b>B1 Tuning</b> TF-IDF + NB / LinearSVM<br/><font point-size="10">α ∈ {0,1; 0,5; 1}, C ∈ {0,1; 1; 10} → α = 0,1, C = 1</font>>];
+    E1 [label=<<b>E1</b> mentah vs bersih>];
+    E3 [label=<<b>E3</b> 5 fitur gaya saja<br/><font point-size="10">Logistic Regression</font>>];
+    E4 [label=<<b>E4</b> panjang disamakan>];
+    JS [label=<<b>Judul saja</b>>];
+    D5 [label=<<b>D5</b> apple-to-apple>];
+    E2 [label=<<b>E2</b> lintas waktu (2021)>];
+    B5 [label=<<b>B5 IndoBERT</b> (pembanding)<br/><font point-size="10">3 seed + Temperature Scaling, tidak dipakai agen</font>>];
+    B3 [label=<<b>B3 Kalibrasi Platt</b><br/><font point-size="10">+ aturan Chow (C_FN 5, C_FP 2, C_R 1)</font>>];
+    D3 [label=<<b>D3 Agen utuh</b><br/><font point-size="10">per lapisan, C_FN 3 / 5 / 10</font>>];
+    {rank=same; E1; E3; E4; JS; D5; E2}
+    {rank=same; B3; B5}
+  }
+
+  FREEZE [label=<<b>Pembekuan K1–K5</b>, 23 Nov 2026 18.48 WIB<br/><font point-size="10">SHA-256 data + 13 file kode/model dicatat sebelum UJI dibuka</font>>, fillcolor="#fff4d6", color="#b7791f"];
+
+  subgraph cluster_test { label=<<b>Pengujian akhir</b>: UJI dibuka sekali>; labeljust=l; style="rounded,filled"; fillcolor="#f6f8fa"; color="#c9d1d9";
+    D4R [label=<<b>D4 UJI acak</b><br/><font point-size="10">NB, SVM (mentah dan bersih), agen</font>>, color="#1f2933", penwidth=1.6];
+    D4T [label=<<b>D4 UJI temporal</b><br/><font point-size="10">NB, SVM pada 2022–2023</font>>, color="#1f2933", penwidth=1.6];
+  }
+
+  subgraph cluster_next { label=<<b>Lanjutan</b>>; labeljust=l; style="rounded,dashed"; color="#9aa5b1";
+    E5 [label=<<b>E5</b> kata pemicu<br/><font point-size="10">300 berita, K3 &gt; 60%</font>>, style="rounded,dashed"];
+    E6 [label=<<b>E6</b> lintas dataset<br/><font point-size="10">Mendeley 600 berita</font>>, style="rounded,dashed"];
+  }
+
+  MET [label=<<b>Metrik bersama</b> (src/evaluate.py): macro-F1 + CI 95% (bootstrap 1.000×), paired bootstrap,<br/>ECE, Brier, coverage, kerugian harapan — dipakai di semua tahap>, fillcolor="#e8f0fe", color="#3b6fd4"];
+
+  DATA -> RS; DATA -> TM;
+  RS -> B1;
+  B1 -> E1; B1 -> E3 [style=invis]; B1 -> E4; B1 -> JS; B1 -> D5;
+  TM -> E2;
+  E1 -> B3 [style=invis]; B1 -> B3 [label="  konfigurasi SVM"]; RS -> B5; D5 -> B5 [style=invis];
+  B3 -> D3;
+  D3 -> FREEZE;
+  FREEZE -> D4R; FREEZE -> D4T;
+  FREEZE -> E5 [style=dashed, color="#9aa5b1"]; FREEZE -> E6 [style=dashed, color="#9aa5b1"];
+  {rank=same; D4R; D4T; E5; E6}
+  D4R -> MET [style=invis]; D4T -> MET [style=invis];
+}
