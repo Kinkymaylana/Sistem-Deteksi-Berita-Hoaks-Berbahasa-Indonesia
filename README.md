@@ -133,7 +133,7 @@ Sistem dibangun sebagai **agen tunggal dengan arsitektur hibrida empat lapisan**
 │   └── anggota_d/                 ← D1 verifikasi, D3 evaluasi agen, D4 UJI final
 ├── scripts/                       ← skrip Python yang dipanggil notebook
 │   ├── anggota_a/                 ← a5_e4_kontrol_panjang.py
-│   └── anggota_d/                 ← d1 verifikasi, d2 kunci UJI, d3 evaluasi agen, d4 UJI final
+│   └── anggota_d/                 ← d1 verifikasi, d2 kunci UJI, d3 evaluasi agen, d4 UJI final, d5 apple-to-apple
 ├── prototipe/anggota_c/           ← prototipe agen dan aplikasi
 │   ├── app/app.py                 ← aplikasi Streamlit
 │   ├── src/                       ← agent, reactive, preprocess, explain, batch, evaluate, uji_lock
@@ -144,7 +144,7 @@ Sistem dibangun sebagai **agen tunggal dengan arsitektur hibrida empat lapisan**
 └── results/                       ← semua hasil eksperimen
     ├── anggota_a/                 ← E3 (fitur gaya), E4 (kontrol panjang), audit V3.1
     ├── anggota_b/                 ← tuning, E1, E2, judul saja, kalibrasi, IndoBERT
-    └── anggota_d/                 ← verifikasi D1, evaluasi agen D3, pembekuan dan UJI final D4
+    └── anggota_d/                 ← verifikasi D1, evaluasi agen D3, pembekuan dan UJI final D4, apple-to-apple D5
 ```
 
 Setiap folder punya `README.md` sendiri yang menjelaskan isi dan cara menjalankannya.
@@ -210,6 +210,7 @@ Eksperimen dijalankan di **Google Colab** dengan dataset V3.1 dari Drive. Buka n
 | Verifikasi modul evaluasi | `notebooks/anggota_d/D1_Verifikasi_Evaluate.ipynb` | `results/anggota_d/D1_*` |
 | Evaluasi agen di VALIDASI | `notebooks/anggota_d/D3_Evaluasi_Agen.ipynb` | `results/anggota_d/D3_*` |
 | Pembekuan dan UJI final | `notebooks/anggota_d/D4_UJI_Final.ipynb` | `results/anggota_d/D4_*`, `uji_log.csv` |
+| Apple-to-apple dengan penelitian sebelumnya | `scripts/anggota_d/d5_apple_to_apple.py` | `results/anggota_d/D5_*` |
 
 Skrip B dijalankan dari root repo dengan `PYTHONPATH` diarahkan ke prototipe. Nilai bawaan `--data` dan `--text-col` masih V3, jadi selalu isi keduanya. Gunakan `--nb-alpha 0.1` untuk ComplementNB hasil tuning:
 

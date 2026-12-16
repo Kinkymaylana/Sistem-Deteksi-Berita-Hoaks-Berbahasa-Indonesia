@@ -240,3 +240,29 @@ Hasil pengujian:
 - Notebook berjalan dari awal sampai akhir.
 
 Angka dari uji palsu ini tidak bermakna, dan **tidak ada yang melihat UJI asli sebelum pembekuan**.
+
+## D5. Apple-to-apple dengan penelitian sebelumnya
+
+**Skrip:** `scripts/anggota_d/d5_apple_to_apple.py`. **Notebook Colab:** `notebooks/anggota_d/D5_Apple_to_Apple.ipynb`. **Hasil:** `results/anggota_d/D5_*`.
+
+Model kelompok (TF-IDF + ComplementNB α = 0,1 / LinearSVM C = 1, konfigurasi B1) dijalankan dengan pengaturan masing-masing makalah pembanding. Yang disamakan adalah data, pembersihan, penyeimbangan kelas, split, dan metrik. Arsitektur model mereka (CNN, LSTM, GRU, IndoBERT) tidak diulang. Setiap setup diulang dengan teks bersih V3.1.
+
+| Setup | Mengikuti | Teks | Penyeimbangan | Latih → evaluasi |
+|---|---|---|---|---|
+| S0 | Protokol Kelompok 5 | Bersih V3.1 | Tidak | LATIH penuh → VALIDASI penuh |
+| S1 | Rachmawati & Darmawan (CommIT 2024) | Mentah, huruf kecil, tanda baca/angka dibuang | Tidak | LATIH penuh → VALIDASI penuh |
+| S2 | Tobing dkk. (JAIC 9(2) 2025) | Mentah, tag judul dibuang | *Undersampling* 911 per kelas | 1.822 baris → VALIDASI seimbang 832/832, 10 seed |
+| S3 | Hati & Sulistiani (JAIC 9(3) 2025) | Mentah | *Oversampling* sebelum vs sesudah split | LATIH+VALIDASI, acak 80/20 |
+
+```bash
+python scripts/anggota_d/d5_apple_to_apple.py --dataset /path/DATASET_V3_1_KANDIDAT_OPERASIONAL.csv --outdir results/anggota_d
+```
+
+Waktu jalan sekitar 4 menit di CPU. Skrip berhenti jika SHA-256 dataset bukan V3.1, dan data dibaca lewat `_common.read_rows` yang menolak UJI.
+
+**Temuan utama (VALIDASI):**
+- Dengan pengaturan makalah, LinearSVM kelompok melampaui model mereka. Akurasinya 0,998 vs 0,90 (GRU, Rachmawati), 0,991 vs 0,941 (IndoBERT, Tobing), dan 1,000 vs 0,952 (CNN, Hati, prosedur oversampling yang sama).
+- Di setiap setup, teks bersih menurunkan skor LinearSVM 0,004–0,005: sebagian skor memang berasal dari penanda sumber.
+- *Oversampling* sebelum split membuat 42% baris uji juga ada di data latih. Akibatnya, skor naik (SVM 0,9973 → 0,9999; NB 0,9831 → 0,9896).
+- Dengan data latih kecil (1.822 baris, setup S2), macro-F1 SVM pada teks bersih 0,986 ± 0,002 (10 seed). Angka ini tidak bisa langsung dibandingkan dengan S0, karena evaluasinya memakai VALIDASI yang diseimbangkan.
+
