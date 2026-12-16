@@ -18,6 +18,7 @@ Evaluasi hanya memakai partisi `VALIDASI`. Partisi `UJI` dibuka satu kali oleh A
 | **B3** | `scripts/B3_calibrate.py` | Kalibrasi Platt (`LinearSVM_calibrated`), aturan penolakan Chow, model card | ECE 0,2147 → 0,0039; macro-F1 0,9928 |
 | **B4** | `B4_TOKEN_INDOBERT.ipynb` | Statistik panjang token IndoBERT (`indobenchmark/indobert-base-p1`, batas 256 token) | 93,89% berita valid dan 7,89% hoaks lebih dari 256 token → pemotongan `head_tail` |
 | **B5** | `B5_INDOBERT_FINETUNE_COLAB.ipynb` | Fine-tuning 3 seed (42, 123, 2026), LLRD 0,9, lr 2e-5, label smoothing 0,1, masking token 10%, Temperature Scaling | macro-F1 **0,9987 ± 0,0004**; ECE setelah kalibrasi **0,155** (T ≈ 1,416) |
+| **E5** (dijalankan D) | `E5_Kata_Pemicu.ipynb` → `scripts/anggota_b/e5_kata_pemicu.py` | Kata pemicu 300 berita VALIDASI: bobot eksak NB/SVM dan LIME, kategori K1/K2/K3, mentah vs bersih | Skor *shortcut* SVM 0,421 → 0,078; porsi K3 bersih 92% (kata isi 49%) |
 
 ## Catatan penting
 

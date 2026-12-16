@@ -8,6 +8,8 @@ Sistem ini membaca sebuah berita (judul dan isi), lalu memberi salah satu dari t
 
 Pertanyaan utama penelitian ini bukan hanya seberapa akurat sistemnya. Kami ingin tahu **apakah detektor benar-benar membaca isi berita, atau memanfaatkan jalan pintas (*shortcut*)** seperti penanda sumber, gaya tulisan, dan panjang teks.
 
+![Graphical abstract](dokumentasi/gambar/graphical_abstract.png)
+
 ---
 
 ## Daftar isi
@@ -40,7 +42,7 @@ Semua angka berasal dari file di folder [`results/`](results/). Metrik utama ada
 | Ada pergeseran waktu | SVM 0,995 (2021) → **0,983** (2022–2023) | [`D4_UJI_RINGKASAN.csv`](results/anggota_d/D4_UJI_RINGKASAN.csv) |
 | Agen hampir tidak pernah menuduh berita asli | **2 dari 2.087** berita asli di UJI; ECE 0,0023; ~20 ms per berita | [`D4_UJI_RINGKASAN.csv`](results/anggota_d/D4_UJI_RINGKASAN.csv) |
 
-**Kesimpulan singkat:** model sebagian memakai panjang, gaya, dan topik sebagai jalan pintas, tetapi sebagian besar kemampuannya tetap berasal dari isi (macro-F1 0,96–0,98 setelah panjang dikontrol). *Shortcut* penanda sumber sudah tertutup oleh pembersihan V3.1. Keterbatasan terbesarnya adalah label yang identik dengan sumber berita.
+**Kesimpulan singkat:** model sebagian memakai panjang, gaya, dan topik sebagai jalan pintas, tetapi sebagian besar kemampuannya tetap berasal dari isi (macro-F1 0,96–0,98 setelah panjang dikontrol). *Shortcut* penanda sumber sebagian besar tertutup oleh pembersihan V3.1 (porsinya di kata pemicu SVM turun dari 39% ke 4%, E5). Keterbatasan terbesarnya adalah label yang identik dengan sumber berita.
 
 ---
 
@@ -51,7 +53,7 @@ Semua angka berasal dari file di folder [`results/`](results/). Metrik utama ada
 | 1 | Sejauh mana model memakai isi berita dibanding *shortcut*? | Sebagian memakai *shortcut*. Fitur gaya saja 0,956, jumlah kata saja 0,947, judul saja (SVM) 0,998. Setelah panjang dikontrol, model tetap 0,96–0,98 | E3, E4, judul saja |
 | 2 | Bagaimana penghapusan indikator *shortcut* memengaruhi performa? | Di UJI, NB turun signifikan (0,008), SVM tidak (0,001; p = 0,113) | E1 (VALIDASI dan UJI) |
 | 3 | Bagaimana generalisasi temporal dibanding split acak? | SVM turun dari 0,995 (2021) ke 0,983 (2022–2023), terutama karena menuduh 62 berita Kompas yang lebih baru | E2 + UJI temporal |
-| 4 | Fitur linguistik apa yang paling memengaruhi prediksi? | Kata gaya situs cek fakta ("referensi", "narasi", "penjelasan") dan topik ("politik", "pemilu"). Agregasi kuantitatif E5 belum dijalankan | E4 (fitur SVM teratas), E5 |
+| 4 | Fitur linguistik apa yang paling memengaruhi prediksi? | Pada teks mentah, 39% bobot kata pemicu SVM berasal dari penanda sumber ("salah", "cnn", "baca juga"). Pada teks bersih tinggal 4% (penanda + gaya 8%), tetapi hampir separuh bobot dipegang kata fungsi dan kata pelaporan ("yang", "itu", "dalam", "kata") yang mencerminkan gaya penulisan media. Sisa jejak situs cek fakta: "sumber", "narasi", "penjelasan" | E5 (VALIDASI, 300 berita), E4 |
 
 ---
 
@@ -128,11 +130,12 @@ Sistem dibangun sebagai **agen tunggal dengan arsitektur hibrida empat lapisan**
 ├── dokumentasi/                   ← laporan evaluasi (Tahap 4) dan ringkasan anggota
 ├── notebooks/                     ← notebook Google Colab per anggota
 │   ├── anggota_a/                 ← EDA, pembersihan V3.1 (A2), kesetaraan preprocessing (A3), E3, E4
-│   ├── anggota_b/                 ← statistik token, fine-tuning IndoBERT (B4, B5)
+│   ├── anggota_b/                 ← statistik token, fine-tuning IndoBERT (B4, B5), E5 kata pemicu
 │   │   └── scripts/               ← B1 tuning, B2 eksperimen E1/E2/E4/judul saja, B3 kalibrasi
 │   └── anggota_d/                 ← D1 verifikasi, D3 evaluasi agen, D4 UJI final
 ├── scripts/                       ← skrip Python yang dipanggil notebook
 │   ├── anggota_a/                 ← a5_e4_kontrol_panjang.py
+│   ├── anggota_b/                 ← e5_kata_pemicu.py (dijalankan Anggota D)
 │   └── anggota_d/                 ← d1 verifikasi, d2 kunci UJI, d3 evaluasi agen, d4 UJI final, d5 apple-to-apple
 ├── prototipe/anggota_c/           ← prototipe agen dan aplikasi
 │   ├── app/app.py                 ← aplikasi Streamlit
@@ -143,7 +146,7 @@ Sistem dibangun sebagai **agen tunggal dengan arsitektur hibrida empat lapisan**
 │   └── results/                   ← uji fungsional, latensi, paritas preprocessing
 └── results/                       ← semua hasil eksperimen
     ├── anggota_a/                 ← E3 (fitur gaya), E4 (kontrol panjang), audit V3.1
-    ├── anggota_b/                 ← tuning, E1, E2, judul saja, kalibrasi, IndoBERT
+    ├── anggota_b/                 ← tuning, E1, E2, judul saja, kalibrasi, IndoBERT, E5 kata pemicu
     └── anggota_d/                 ← verifikasi D1, evaluasi agen D3, pembekuan dan UJI final D4, apple-to-apple D5
 ```
 
@@ -207,6 +210,7 @@ Eksperimen dijalankan di **Google Colab** dengan dataset V3.1 dari Drive. Buka n
 | E4 kontrol panjang | `notebooks/anggota_a/A5_E4_Kontrol_Panjang.ipynb` | `results/anggota_a/E4_*` |
 | Tuning, E1, E2, judul saja, kalibrasi | `notebooks/anggota_b/scripts/B1_tune.py`, `B2_run_experiments.py`, `B3_calibrate.py` | `results/anggota_b/B1_*`, `B2_*`, `B3_*` |
 | IndoBERT | `notebooks/anggota_b/B5_INDOBERT_FINETUNE_COLAB.ipynb` (GPU) | `results/anggota_b/B5_*`, `experiments_indobert_*` |
+| E5 kata pemicu (XAI) | `notebooks/anggota_b/E5_Kata_Pemicu.ipynb` (memanggil `scripts/anggota_b/e5_kata_pemicu.py`) | `results/anggota_b/E5_*` |
 | Verifikasi modul evaluasi | `notebooks/anggota_d/D1_Verifikasi_Evaluate.ipynb` | `results/anggota_d/D1_*` |
 | Evaluasi agen di VALIDASI | `notebooks/anggota_d/D3_Evaluasi_Agen.ipynb` | `results/anggota_d/D3_*` |
 | Pembekuan dan UJI final | `notebooks/anggota_d/D4_UJI_Final.ipynb` | `results/anggota_d/D4_*`, `uji_log.csv` |
@@ -229,6 +233,10 @@ python scripts/anggota_d/d2_status_uji.py
 ---
 
 ## 7. Protokol evaluasi
+
+![Alur metodologi eksperimen](dokumentasi/gambar/metodologi_eksperimen.png)
+
+Semua penyetelan dan eksperimen dilakukan di LATIH dan VALIDASI. Konfigurasi dibekukan lebih dulu, baru kemudian UJI dibuka satu kali.
 
 | Aturan | Penerapan |
 |---|---|
@@ -283,6 +291,21 @@ python scripts/anggota_d/d2_status_uji.py
 | Model + penolakan | 6 | 5 | 10 | **0,0161** |
 | Agen utuh | 6 | 5 | 35 | 0,0247 |
 
+**E5 kata pemicu (300 berita VALIDASI, 10 kata teratas per berita).** Sumber: [`E5_RINGKASAN.csv`](results/anggota_b/E5_RINGKASAN.csv)
+
+| Model, metode | Teks | K1 penanda sumber | K2 gaya | K3 kata lain (kata isi saja) | Skor *shortcut* K1+K2 [CI 95%] |
+|---|---|---|---|---|---|
+| LinearSVM, bobot eksak | mentah | 39,1% | 3,0% | 57,9% (33,1%) | 0,421 [0,402; 0,440] |
+| LinearSVM, bobot eksak | bersih | 3,7% | 4,1% | 92,2% (48,6%) | 0,078 [0,063; 0,095] |
+| LinearSVM, LIME | mentah | 5,0% | 1,7% | 93,2% (75,5%) | 0,068 [0,056; 0,080] |
+| LinearSVM, LIME | bersih | 1,0% | 2,6% | 96,4% (58,8%) | 0,036 [0,026; 0,048] |
+| ComplementNB, bobot eksak | mentah | 9,8% | 3,2% | 87,0% (84,6%) | 0,130 [0,114; 0,148] |
+| ComplementNB, bobot eksak | bersih | 2,1% | 3,2% | 94,7% (92,1%) | 0,053 [0,041; 0,067] |
+
+Pembersihan menurunkan skor *shortcut* di semua baris (paired bootstrap, p < 0,001). Target H8 (K3 > 60% pada teks bersih) tercapai. Namun K3 juga memuat kata fungsi seperti "yang", "itu", "dalam"; jika hanya kata isi yang dihitung, LinearSVM bersih tinggal 48,6%. LIME dan bobot eksak hanya berbagi sekitar sepertiga kata (Jaccard 0,21 mentah, 0,31 bersih).
+
+![E5 kata pemicu](results/anggota_b/E5_KATA_PEMICU.png)
+
 ### 8.2 UJI (dibuka satu kali, 23 November 2026)
 
 Sumber: [`D4_UJI_RINGKASAN.csv`](results/anggota_d/D4_UJI_RINGKASAN.csv), [`D4_UJI_SIGNIFIKANSI.csv`](results/anggota_d/D4_UJI_SIGNIFIKANSI.csv), [`D4_UJI_AGEN_SISTEM.csv`](results/anggota_d/D4_UJI_AGEN_SISTEM.csv)
@@ -327,7 +350,7 @@ Agen utuh di UJI: *coverage* 0,984, ECE 0,0023, latensi p50 20 ms / p95 29 ms (C
 1. **Label identik dengan sumber.** Semua hoaks berasal dari TurnBackHoax, dan semua berita asli dari tiga media. Model bisa belajar gaya sumber, bukan kebenaran isi.
 2. **Hoaks berupa ringkasan klaim dari situs cek fakta**, bukan hoaks yang beredar langsung di media sosial. Kinerja pada hoaks "liar" belum diuji.
 3. **Generalisasi lintas dataset belum diuji.** E6 (dataset eksternal Mendeley, 600 berita) masih direncanakan.
-4. **Agregasi kuantitatif kata pemicu (E5)** belum dijalankan. Analisis fitur baru bersifat kualitatif.
+4. **E5 dijalankan di VALIDASI, bukan UJI** seperti rencana, karena UJI sudah dikunci. Kategori kata ditetapkan dengan daftar kata oleh peneliti. Pemeriksaan manual 50 kata tersering oleh dua anggota, yang ada di protokol, tidak dilakukan atas keputusan kelompok. Huruf kapital dan tanda baca berulang tidak terukur karena hilang saat tokenisasi.
 5. **Kalibrasi IndoBERT gagal** (ECE 0,155), sehingga agen memakai LinearSVM.
 6. **Aturan bahasa** menahan sekitar 1% teks berbahasa Indonesia, termasuk hoaks yang sebenarnya sudah ditebak benar.
 7. **Kunci UJI bersifat prosedural.** Setiap akses lewat kode tercatat, tetapi file CSV tetap bisa dibuka manual.
