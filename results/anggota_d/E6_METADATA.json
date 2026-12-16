@@ -1,0 +1,102 @@
+{
+ "eksperimen": "E6 uji lintas dataset eksternal",
+ "dijalankan_oleh": "Anggota D",
+ "protokol": "Desain Tahap 2, subbab 2.4.4 dan tabel kriteria E6",
+ "dataset_utama_sha256": "a790c0a6175455f385529f98a48dbd5ee8d939805494168ad698bd56343bb295",
+ "split_dibaca": [
+  "LATIH",
+  "VALIDASI"
+ ],
+ "uji_dibaca": false,
+ "dataset_eksternal": {
+  "nama": "Indonesian Hoax News Detection Dataset (Rahutomo, Yanuar, Asmara; Mendeley Data 2018)",
+  "doi": "10.17632/p3hfgr5j3m.1",
+  "berkas": "600 news with valid hoax label.csv",
+  "sha256": "8c16f1e6258f3a828381c0e4b12ecee6730111c7c5be95ef5e70725201631f67",
+  "encoding": "cp1252",
+  "pemisah": ";",
+  "kolom": [
+   "berita",
+   "tagging"
+  ],
+  "kolom_teks": "berita",
+  "kolom_label": "tagging",
+  "nilai_label_asli": [
+   "Hoax",
+   "Valid"
+  ],
+  "n": 600,
+  "n_hoaks": 228,
+  "n_valid": 372,
+  "aturan_irisan": "cosine TF-IDF >= 0.9 atau containment 5-gram kata >= 0.5 (5 kandidat cosine teratas di LATIH)",
+  "irisan_latih": 1,
+  "irisan_hanya_dari_containment": 1,
+  "irisan_latih_per_label": {
+   "1": 1
+  },
+  "duplikat_internal": 0,
+  "n_dievaluasi": 599,
+  "n_hoaks_dievaluasi": 227,
+  "median_kata_bersih": 268.0,
+  "kurang_dari_8_kata": 0
+ },
+ "model": {
+  "tfidf": {
+   "ngram_range": [
+    1,
+    2
+   ],
+   "min_df": 2,
+   "sublinear_tf": true,
+   "max_features": 200000
+  },
+  "ComplementNB": {
+   "alpha": 0.1
+  },
+  "LinearSVM": {
+   "C": 1.0,
+   "class_weight": "balanced"
+  },
+  "model_beku": "prototipe/anggota_c/models/LinearSVM_calibrated_v31.joblib",
+  "agen_status": {
+   "preprocess": true,
+   "preprocess_version": "V3.1",
+   "scope_guard_panjang": true,
+   "scope_guard_bahasa": true,
+   "find_similar": true,
+   "model": true,
+   "tau_similar": 0.9
+  }
+ },
+ "macro_f1_validasi_model_e1": {
+  "ComplementNB_mentah": 0.979047,
+  "LinearSVM_mentah": 0.997051,
+  "ComplementNB_bersih": 0.974802,
+  "LinearSVM_bersih": 0.993256
+ },
+ "target_h9": 0.75,
+ "cek_dugaan_berita_klarifikasi": {
+  "model": "LinearSVM bersih",
+  "pola": "\\b(hoax|hoaks|bohong|tidak benar|isu|beredar|klarifikasi|kabar)\\b",
+  "valid_memuat_kata_klarifikasi": 295,
+  "valid_tanpa_kata_klarifikasi": 77,
+  "salah_tuduh_jika_memuat": 0.4102,
+  "salah_tuduh_jika_tidak": 0.5714,
+  "porsi_valid_latih_memuat": 0.207,
+  "porsi_hoaks_latih_memuat": 0.0761
+ },
+ "biaya": {
+  "C_FP": 2.0,
+  "C_FN": 5.0,
+  "C_R": 1.0
+ },
+ "keterbatasan": [
+  "IndoBERT tidak diuji (butuh GPU; kalibrasinya juga gagal di B5)",
+  "Topik dataset eksternal lebih beragam dan berasal dari 2017",
+  "Label eksternal hasil voting tiga penilai, bukan dari situs cek fakta"
+ ],
+ "python": "3.13.18",
+ "scikit_learn": "1.6.1",
+ "durasi_detik": 142.2,
+ "dijalankan": "2026-12-16T19:19:14"
+}

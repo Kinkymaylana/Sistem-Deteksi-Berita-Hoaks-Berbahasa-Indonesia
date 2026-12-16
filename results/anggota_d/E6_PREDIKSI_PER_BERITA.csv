@@ -1,0 +1,601 @@
+id_eksternal,label,n_kata_bersih,cosine_maks_latih,containment_maks_latih,sumber_terdekat_latih,label_terdekat_latih,irisan_latih,duplikat_internal,pred_ComplementNB_mentah,pred_ComplementNB_bersih,pred_LinearSVM_mentah,pred_LinearSVM_bersih,p_hoaks_model_beku,keputusan_agen,lapisan_agen
+0,0,290,0.1868,0.0,CNN Indonesia,0,False,False,1,1,1,1,0.957201,HOAKS,model
+1,0,421,0.2031,0.0,CNN Indonesia,0,False,False,1,1,1,1,0.783739,HOAKS,model
+2,0,261,0.2262,0.0,CNN Indonesia,0,False,False,1,1,1,1,0.995252,HOAKS,model
+3,0,752,0.2365,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.830613,HOAKS,model
+4,0,564,0.2594,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.986278,HOAKS,model
+5,1,429,0.1868,0.0,TurnBackHoax,1,False,False,1,1,0,0,0.136167,VALID,model
+6,1,477,0.202,0.0,CNN Indonesia,0,False,False,1,1,1,1,0.994582,HOAKS,model
+7,1,264,0.1905,0.0,CNN Indonesia,0,False,False,1,1,1,1,0.969825,HOAKS,model
+8,0,185,0.2079,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.978266,HOAKS,model
+9,0,240,0.1828,0.0,CNN Indonesia,0,False,False,1,1,1,1,0.986718,HOAKS,model
+10,0,507,0.2059,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.993685,HOAKS,model
+11,0,233,0.2275,0.0,CNN Indonesia,0,False,False,1,1,1,1,0.998532,HOAKS,model
+12,1,281,0.2317,0.0,CNN Indonesia,0,False,False,1,1,1,1,0.978229,HOAKS,model
+13,0,919,0.2364,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.968119,HOAKS,model
+14,1,378,0.1947,0.0,CNN Indonesia,0,False,False,1,1,1,1,0.991136,HOAKS,model
+15,0,185,0.2079,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.978266,HOAKS,model
+16,0,303,0.1954,0.0,CNN Indonesia,0,False,False,1,1,1,1,0.990402,HOAKS,model
+17,0,319,0.2872,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.988363,HOAKS,model
+18,0,469,0.222,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.994442,HOAKS,model
+19,1,536,0.1948,0.0,CNN Indonesia,0,False,False,1,1,1,1,0.979456,HOAKS,model
+20,1,555,0.2441,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.968036,HOAKS,model
+21,1,555,0.2441,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.968036,HOAKS,model
+22,1,350,0.2172,0.0,CNN Indonesia,0,False,False,1,1,1,1,0.951989,HOAKS,model
+23,1,572,0.1806,0.0,CNN Indonesia,0,False,False,1,1,1,1,0.993385,HOAKS,model
+24,1,1245,0.2421,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.987047,HOAKS,model
+25,1,710,0.2344,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.985114,HOAKS,model
+26,0,173,0.2256,0.0,CNN Indonesia,0,False,False,1,1,1,1,0.998533,HOAKS,model
+27,0,550,0.1937,0.0,CNN Indonesia,0,False,False,1,1,1,1,0.984649,HOAKS,model
+28,0,499,0.2609,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.996536,HOAKS,model
+29,0,259,0.2645,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.994836,HOAKS,model
+30,1,418,0.2061,0.0,CNN Indonesia,0,False,False,1,1,1,1,0.761269,HOAKS,model
+31,1,521,0.2232,0.0,CNN Indonesia,0,False,False,1,1,1,1,0.997286,HOAKS,model
+32,1,401,0.2151,0.0,CNN Indonesia,0,False,False,1,1,1,1,0.978877,HOAKS,model
+33,0,523,0.2291,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.848256,HOAKS,model
+34,0,406,0.207,0.0,TurnBackHoax,1,False,False,1,1,1,0,0.603104,HOAKS,model
+35,0,281,0.1874,0.0,CNN Indonesia,0,False,False,1,1,1,1,0.954914,HOAKS,model
+36,0,413,0.2016,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.977901,HOAKS,model
+37,0,519,0.2845,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.9989,HOAKS,model
+38,0,79,0.2316,0.0,CNN Indonesia,0,False,False,1,1,1,1,0.999463,HOAKS,model
+39,1,587,0.2244,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.988144,HOAKS,model
+40,0,427,0.1873,0.0,TurnBackHoax,1,False,False,1,1,0,0,0.171504,VALID,model
+41,1,467,0.2229,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.994916,HOAKS,model
+42,0,1188,0.2783,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.940004,HOAKS,model
+43,1,198,0.2005,0.0,CNN Indonesia,0,False,False,1,1,1,1,0.997344,HOAKS,model
+44,0,268,0.1885,0.0,CNN Indonesia,0,False,False,1,1,1,1,0.991161,HOAKS,model
+45,0,526,0.2594,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.996713,HOAKS,model
+46,0,279,0.2287,0.0,CNN Indonesia,0,False,False,1,1,1,1,0.980663,HOAKS,model
+47,0,328,0.2036,0.0,CNN Indonesia,0,False,False,1,1,1,1,0.979747,HOAKS,model
+48,1,216,0.2123,0.0,CNN Indonesia,0,False,False,1,1,1,1,0.872242,HOAKS,model
+49,1,365,0.196,0.0,CNN Indonesia,0,False,False,1,1,1,1,0.988053,HOAKS,model
+50,0,324,0.3519,0.0469,TurnBackHoax,1,False,False,1,1,1,1,0.909974,HOAKS,model
+51,0,315,0.2422,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.920108,HOAKS,model
+52,0,409,0.313,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.99244,HOAKS,model
+53,1,517,0.2424,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.997314,HOAKS,model
+54,0,162,0.2673,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.992584,HOAKS,model
+55,0,490,0.2454,0.0,TurnBackHoax,1,False,False,1,1,0,0,0.125886,VALID,model
+56,0,172,0.2789,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.920192,HOAKS,model
+57,0,248,0.3345,0.0,TurnBackHoax,1,False,False,1,1,1,0,0.549102,HOAKS,model
+58,0,296,0.2854,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.932108,HOAKS,model
+59,0,401,0.3672,0.0227,TurnBackHoax,1,False,False,1,1,1,1,0.87057,HOAKS,model
+60,0,203,0.321,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.999864,HOAKS,model
+61,0,274,0.3136,0.0037,TurnBackHoax,1,False,False,1,1,1,1,0.996297,HOAKS,model
+62,0,507,0.2748,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.966884,HOAKS,model
+63,1,404,0.4291,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.988061,HOAKS,model
+64,1,400,0.3533,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.971861,HOAKS,model
+65,1,396,0.3859,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.969107,HOAKS,model
+66,1,449,0.4124,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.929185,HOAKS,model
+67,1,231,0.3475,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.981653,HOAKS,model
+68,0,198,0.2597,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.964153,HOAKS,model
+69,1,649,0.6035,0.135,TurnBackHoax,1,False,False,1,1,1,1,0.982712,HOAKS,model
+70,0,390,0.2742,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.673723,HOAKS,model
+71,1,101,0.2515,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.9964,HOAKS,model
+72,1,298,0.7636,0.2287,TurnBackHoax,1,False,False,1,1,1,1,0.999618,HOAKS,model
+73,0,471,0.2277,0.0,TurnBackHoax,1,False,False,1,1,1,0,0.515853,HOAKS,model
+74,1,323,0.4635,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.99685,HOAKS,model
+75,1,420,0.2063,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.946885,HOAKS,model
+76,0,225,0.2974,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.992476,HOAKS,model
+77,1,415,0.4281,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.952165,HOAKS,model
+78,1,410,0.3558,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.971847,HOAKS,model
+79,1,209,0.26,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.834837,HOAKS,model
+80,0,395,0.307,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.990335,HOAKS,model
+81,0,226,0.3646,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.997394,HOAKS,model
+82,0,433,0.2288,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.85364,HOAKS,model
+83,0,99,0.2516,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.996906,HOAKS,model
+84,0,200,0.321,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.999864,HOAKS,model
+85,1,595,0.1518,0.0,TurnBackHoax,1,False,False,1,1,0,0,0.031614,VALID,model
+86,0,248,0.1295,0.0,TurnBackHoax,1,False,False,1,1,0,0,0.072537,VALID,model
+87,0,485,0.3369,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.906881,HOAKS,model
+88,0,235,0.2971,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.99664,HOAKS,model
+89,1,200,0.7917,0.3724,TurnBackHoax,1,False,False,1,1,1,1,0.998969,HOAKS,model
+90,1,522,0.3401,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.985177,HOAKS,model
+91,0,119,0.2499,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.922273,HOAKS,model
+92,0,79,0.2603,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.998163,HOAKS,model
+93,0,161,0.3053,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.92242,HOAKS,model
+94,1,414,0.4287,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.94573,HOAKS,model
+95,0,202,0.3207,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.999887,HOAKS,model
+96,1,194,0.3695,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.997808,HOAKS,model
+97,1,218,0.3298,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.734874,HOAKS,model
+98,0,99,0.2522,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.996497,HOAKS,model
+99,0,260,0.2688,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.984912,HOAKS,model
+100,0,155,0.2594,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.868345,HOAKS,model
+101,0,267,0.2323,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.79217,HOAKS,model
+102,0,287,0.1917,0.0,TurnBackHoax,1,False,False,1,1,0,0,0.464798,PERLU VERIFIKASI,model
+103,0,210,0.2674,0.0,TurnBackHoax,1,False,False,1,1,0,0,0.201763,PERLU VERIFIKASI,model
+104,0,226,0.2167,0.0,TurnBackHoax,1,False,False,1,1,0,0,0.286634,PERLU VERIFIKASI,model
+105,0,167,0.26,0.0,TurnBackHoax,1,False,False,1,1,0,0,0.516733,HOAKS,model
+106,0,232,0.2307,0.0,TurnBackHoax,1,False,False,1,1,0,0,0.324932,PERLU VERIFIKASI,model
+107,0,105,0.1807,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.905759,HOAKS,model
+108,0,225,0.2492,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.900074,HOAKS,model
+109,0,280,0.1906,0.0,TurnBackHoax,1,False,False,1,1,0,0,0.059476,VALID,model
+110,0,529,0.2322,0.0,TurnBackHoax,1,False,False,1,1,0,0,0.475714,PERLU VERIFIKASI,model
+111,0,233,0.2571,0.0,TurnBackHoax,1,False,False,0,0,0,0,0.10114,VALID,model
+112,0,267,0.2508,0.0,TurnBackHoax,1,False,False,1,1,0,0,0.53723,HOAKS,model
+113,0,254,0.2703,0.0,TurnBackHoax,1,False,False,1,1,0,0,0.404915,PERLU VERIFIKASI,model
+114,0,226,0.2988,0.0,TurnBackHoax,1,False,False,1,1,0,0,0.5516,HOAKS,model
+115,0,278,0.243,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.973018,HOAKS,model
+116,0,229,0.2948,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.757451,HOAKS,model
+117,0,296,0.2811,0.0,TurnBackHoax,1,False,False,1,1,0,0,0.434987,PERLU VERIFIKASI,model
+118,0,253,0.2716,0.0,TurnBackHoax,1,False,False,1,1,0,0,0.2941,PERLU VERIFIKASI,model
+119,1,352,0.2481,0.0,TurnBackHoax,1,False,False,1,1,0,0,0.192512,VALID,model
+120,1,161,0.2791,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.868257,HOAKS,model
+121,1,169,0.1828,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.838466,HOAKS,model
+122,1,340,0.2161,0.0,TurnBackHoax,1,False,False,1,1,0,0,0.493666,PERLU VERIFIKASI,model
+123,1,457,0.2473,0.0,TurnBackHoax,1,False,False,1,1,0,0,0.093191,VALID,model
+124,1,139,0.2722,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.816925,HOAKS,model
+125,0,206,0.3103,0.0,TurnBackHoax,1,False,False,1,1,0,0,0.505716,HOAKS,model
+126,1,180,0.2614,0.0,TurnBackHoax,1,False,False,1,1,0,0,0.466131,PERLU VERIFIKASI,model
+127,1,253,0.2444,0.0,TurnBackHoax,1,False,False,1,1,0,0,0.4696,PERLU VERIFIKASI,model
+128,1,423,0.2846,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.836775,HOAKS,model
+129,1,265,0.2224,0.0,TurnBackHoax,1,False,False,1,1,1,0,0.6154,HOAKS,model
+130,1,244,0.189,0.0,TurnBackHoax,1,False,False,1,1,0,1,0.702002,HOAKS,model
+131,0,165,0.1786,0.0,TurnBackHoax,1,False,False,1,1,0,0,0.598988,HOAKS,model
+132,0,191,0.2041,0.0,TurnBackHoax,1,False,False,1,1,0,0,0.469995,PERLU VERIFIKASI,model
+133,0,210,0.2629,0.0,TurnBackHoax,1,False,False,1,1,0,0,0.204413,PERLU VERIFIKASI,model
+134,1,175,0.2115,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.78672,HOAKS,model
+135,1,252,0.2442,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.649845,HOAKS,model
+136,1,192,0.2682,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.915196,HOAKS,model
+137,1,220,0.2413,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.968932,HOAKS,model
+138,1,197,0.2386,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.88005,HOAKS,model
+139,1,143,0.2914,0.0,TurnBackHoax,1,False,False,0,0,0,0,0.469813,PERLU VERIFIKASI,model
+140,1,176,0.2661,0.0,TurnBackHoax,1,False,False,1,1,0,1,0.650348,HOAKS,model
+141,0,227,0.2473,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.942754,HOAKS,model
+142,0,231,0.2844,0.0,TurnBackHoax,1,False,False,1,1,0,0,0.304578,PERLU VERIFIKASI,model
+143,0,214,0.2639,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.850717,HOAKS,model
+144,0,176,0.2332,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.685143,HOAKS,model
+145,1,337,0.2595,0.0,TurnBackHoax,1,False,False,1,1,0,0,0.189595,VALID,model
+146,0,345,0.2185,0.0,TurnBackHoax,1,False,False,1,1,0,0,0.131553,VALID,model
+147,0,183,0.1779,0.0,TurnBackHoax,1,False,False,1,1,0,0,0.30261,PERLU VERIFIKASI,model
+148,1,233,0.1797,0.0,TurnBackHoax,1,False,False,1,1,0,1,0.685291,HOAKS,model
+149,0,158,0.2516,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.951204,HOAKS,model
+150,0,283,0.1462,0.0,Tempo,0,False,False,0,0,0,0,0.068024,VALID,model
+151,0,224,0.1843,0.0,Tempo,0,False,False,1,1,0,0,0.362132,PERLU VERIFIKASI,model
+152,0,251,0.1889,0.0,Tempo,0,False,False,1,1,0,0,0.309592,PERLU VERIFIKASI,model
+153,0,341,0.1964,0.0,Tempo,0,False,False,0,0,0,0,0.105178,VALID,model
+154,0,445,0.1821,0.0,Tempo,0,False,False,0,0,0,0,0.083265,VALID,model
+155,1,631,0.1678,0.0,Tempo,0,False,False,1,1,0,0,0.104952,VALID,model
+156,0,116,0.1883,0.0,Tempo,0,False,False,1,1,0,0,0.623166,HOAKS,model
+157,0,225,0.1914,0.0,Tempo,0,False,False,1,1,0,0,0.328719,PERLU VERIFIKASI,model
+158,0,248,0.1718,0.0041,Tempo,0,False,False,1,1,0,0,0.197811,VALID,model
+159,0,223,0.204,0.0,Tempo,0,False,False,0,0,0,0,0.219421,PERLU VERIFIKASI,model
+160,0,218,0.1597,0.0,TurnBackHoax,1,False,False,0,0,0,0,0.541301,HOAKS,model
+161,1,430,0.1677,0.0,Tempo,0,False,False,0,0,0,0,0.007055,VALID,model
+162,1,390,0.1613,0.0,Tempo,0,False,False,0,0,0,0,0.06968,VALID,model
+163,0,389,0.1623,0.0,Tempo,0,False,False,0,0,0,0,0.072418,VALID,model
+164,0,409,0.2099,0.0,TurnBackHoax,1,False,False,0,0,0,0,0.009705,VALID,model
+165,0,123,0.2206,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.987555,HOAKS,model
+166,1,362,0.1392,0.0,TurnBackHoax,1,False,False,0,0,0,0,0.033449,VALID,model
+167,1,134,0.1791,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.788302,HOAKS,model
+168,1,445,0.16,0.0,Tempo,0,False,False,1,1,0,0,0.250068,PERLU VERIFIKASI,model
+169,1,96,0.1974,0.0,Tempo,0,False,False,1,1,1,1,0.9491,HOAKS,model
+170,1,97,0.1944,0.0,Tempo,0,False,False,1,1,1,1,0.959954,HOAKS,model
+171,1,224,0.1406,0.0,TurnBackHoax,1,False,False,0,0,0,0,0.128233,VALID,model
+172,1,326,0.2241,0.0,TurnBackHoax,1,False,False,0,0,0,0,0.059598,VALID,model
+173,1,296,0.1406,0.0,Tempo,0,False,False,1,1,1,1,0.843641,HOAKS,model
+174,1,344,0.1465,0.0,TurnBackHoax,1,False,False,1,1,0,0,0.088593,VALID,model
+175,0,97,0.2069,0.0,Tempo,0,False,False,1,1,1,1,0.952041,HOAKS,model
+176,0,285,0.1467,0.0,Tempo,0,False,False,0,0,0,0,0.053067,VALID,model
+177,0,352,0.1923,0.0,Tempo,0,False,False,0,0,0,0,0.082471,VALID,model
+178,0,213,0.1954,0.0,Tempo,0,False,False,1,1,0,0,0.367371,PERLU VERIFIKASI,model
+179,1,250,0.1711,0.0041,Tempo,0,False,False,1,1,0,0,0.183693,VALID,model
+180,0,323,0.2253,0.0,TurnBackHoax,1,False,False,0,0,0,0,0.052384,VALID,model
+181,0,430,0.167,0.0,Tempo,0,False,False,0,0,0,0,0.007055,VALID,model
+182,0,246,0.1517,0.0,TurnBackHoax,1,False,False,1,1,0,0,0.557773,HOAKS,model
+183,1,298,0.1712,0.0,Tempo,0,False,False,1,1,0,0,0.434143,PERLU VERIFIKASI,model
+184,0,92,0.1832,0.0,Tempo,0,False,False,1,1,0,0,0.63806,HOAKS,model
+185,0,149,0.1429,0.0,Tempo,0,False,False,0,0,0,0,0.136257,VALID,model
+186,1,406,0.1404,0.0,Tempo,0,False,False,1,1,1,1,0.786011,HOAKS,model
+187,1,220,0.1382,0.0,Tempo,0,False,False,0,0,0,0,0.030774,VALID,model
+188,0,445,0.1809,0.0,Tempo,0,False,False,0,0,0,0,0.092301,VALID,model
+189,1,201,0.1522,0.0,Tempo,0,False,False,0,0,0,0,0.106715,VALID,model
+190,0,107,0.186,0.0097,Tempo,0,False,False,1,1,0,1,0.667404,HOAKS,model
+191,0,351,0.187,0.0,Tempo,0,False,False,1,1,0,0,0.358502,PERLU VERIFIKASI,model
+192,0,115,0.1897,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.980984,HOAKS,model
+193,0,392,0.1776,0.0,Tempo,0,False,False,0,0,0,0,0.057265,VALID,model
+194,0,323,0.1521,0.0,Tempo,0,False,False,0,0,1,0,0.243919,PERLU VERIFIKASI,model
+195,0,308,0.1982,0.0,Tempo,0,False,False,0,0,0,0,0.095372,VALID,model
+196,0,101,0.1943,0.0103,Tempo,0,False,False,1,1,1,1,0.727061,HOAKS,model
+197,0,105,0.19,0.0099,Tempo,0,False,False,1,1,0,0,0.614906,HOAKS,model
+198,1,243,0.1697,0.0,Tempo,0,False,False,1,1,0,0,0.318159,PERLU VERIFIKASI,model
+199,0,182,0.1998,0.0,Tempo,0,False,False,0,0,0,0,0.479813,PERLU VERIFIKASI,model
+200,0,224,0.2262,0.0,Tempo,0,False,False,1,1,1,1,0.871679,HOAKS,model
+201,0,170,0.226,0.0,Tempo,0,False,False,1,1,1,1,0.889403,HOAKS,model
+202,0,293,0.2607,0.0,Tempo,0,False,False,1,1,1,1,0.703944,HOAKS,model
+203,0,225,0.2254,0.0,Tempo,0,False,False,1,1,1,1,0.688164,HOAKS,model
+204,0,235,0.2248,0.0,Tempo,0,False,False,1,1,1,1,0.817269,HOAKS,model
+205,0,228,0.211,0.0,Tempo,0,False,False,1,1,1,1,0.961194,HOAKS,model
+206,0,290,0.263,0.0,Tempo,0,False,False,1,1,1,1,0.693429,HOAKS,model
+207,0,313,0.2582,0.0,Tempo,0,False,False,1,1,1,1,0.8224,HOAKS,model
+208,0,235,0.2099,0.0,Tempo,0,False,False,1,1,1,1,0.877146,HOAKS,model
+209,0,196,0.2476,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.853655,HOAKS,model
+210,0,184,0.2516,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.691376,HOAKS,model
+211,0,186,0.243,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.8149,HOAKS,model
+212,0,190,0.2099,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.759419,HOAKS,model
+213,1,418,0.1913,0.0,TurnBackHoax,1,False,False,1,1,1,0,0.461113,PERLU VERIFIKASI,model
+214,1,148,0.1932,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.829424,HOAKS,model
+215,1,329,0.1658,0.0,CNN Indonesia,0,False,False,1,1,0,0,0.290802,PERLU VERIFIKASI,model
+216,1,410,0.1941,0.0,TurnBackHoax,1,False,False,1,1,0,0,0.402655,PERLU VERIFIKASI,model
+217,1,188,0.2075,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.972314,HOAKS,model
+218,1,261,0.1769,0.0,Kompas,0,False,False,0,0,0,0,0.017491,VALID,model
+219,1,329,0.1654,0.0,CNN Indonesia,0,False,False,1,1,0,0,0.303409,PERLU VERIFIKASI,model
+220,0,206,0.2594,0.0,Tempo,0,False,False,1,1,1,1,0.862945,HOAKS,model
+221,0,247,0.2327,0.0,TurnBackHoax,1,False,False,1,1,0,0,0.464511,PERLU VERIFIKASI,model
+222,0,346,0.2241,0.0,TurnBackHoax,1,False,False,1,1,0,0,0.281673,PERLU VERIFIKASI,model
+223,0,151,0.2361,0.0,Tempo,0,False,False,1,1,1,0,0.358032,PERLU VERIFIKASI,model
+224,0,531,0.1936,0.0,Tempo,0,False,False,1,1,1,0,0.456144,PERLU VERIFIKASI,model
+225,1,256,0.1623,0.0,CNN Indonesia,0,False,False,1,1,1,0,0.521893,HOAKS,model
+226,1,137,0.1959,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.935904,HOAKS,model
+227,1,110,0.2653,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.905413,HOAKS,model
+228,0,217,0.2544,0.0,TurnBackHoax,1,False,False,0,0,0,0,0.05177,VALID,model
+229,0,173,0.2379,0.0,Tempo,0,False,False,0,0,0,0,0.364456,PERLU VERIFIKASI,model
+230,1,175,0.2122,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.977888,HOAKS,model
+231,0,202,0.3148,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.822982,HOAKS,model
+232,0,323,0.1961,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.872044,HOAKS,model
+233,0,192,0.2325,0.0,Tempo,0,False,False,1,1,1,1,0.947038,HOAKS,model
+234,1,409,0.1937,0.0,TurnBackHoax,1,False,False,1,1,0,0,0.404597,PERLU VERIFIKASI,model
+235,0,249,0.2582,0.0,TurnBackHoax,1,False,False,1,1,0,0,0.430802,PERLU VERIFIKASI,model
+236,0,251,0.2489,0.0,TurnBackHoax,1,False,False,1,1,1,0,0.582307,HOAKS,model
+237,0,326,0.194,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.93297,HOAKS,model
+238,0,344,0.2251,0.0,TurnBackHoax,1,False,False,1,1,0,0,0.275318,PERLU VERIFIKASI,model
+239,0,152,0.2383,0.0,Tempo,0,False,False,1,1,1,0,0.442288,PERLU VERIFIKASI,model
+240,1,259,0.1769,0.0,Kompas,0,False,False,0,0,0,0,0.017491,VALID,model
+241,0,362,0.1897,0.0,Tempo,0,False,False,1,1,1,1,0.91513,HOAKS,model
+242,0,334,0.2168,0.0,Tempo,0,False,False,1,1,1,1,0.891361,HOAKS,model
+243,0,222,0.2253,0.0,Tempo,0,False,False,1,1,1,1,0.710074,HOAKS,model
+244,0,288,0.2564,0.0,Tempo,0,False,False,1,1,1,1,0.756172,HOAKS,model
+245,1,185,0.1661,0.0,TurnBackHoax,1,False,False,0,0,0,0,0.061086,VALID,model
+246,0,292,0.2005,0.0,Tempo,0,False,False,1,1,1,1,0.964445,HOAKS,model
+247,0,195,0.2315,0.0,Tempo,0,False,False,1,1,1,1,0.914059,HOAKS,model
+248,0,286,0.2564,0.0,Tempo,0,False,False,1,1,1,1,0.762801,HOAKS,model
+249,1,254,0.1629,0.0,CNN Indonesia,0,False,False,1,1,1,0,0.528405,HOAKS,model
+250,0,673,0.1424,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.970741,HOAKS,model
+251,0,482,0.1286,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.956739,HOAKS,model
+252,0,307,0.1293,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.913676,HOAKS,model
+253,1,526,0.1562,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.997949,HOAKS,model
+254,0,531,0.1101,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.807167,HOAKS,model
+255,0,586,0.1326,0.0,TurnBackHoax,1,False,False,1,1,0,0,0.461219,PERLU VERIFIKASI,model
+256,0,460,0.1623,0.0,Tempo,0,False,False,1,1,1,0,0.604402,HOAKS,model
+257,1,221,0.2255,0.0,TurnBackHoax,1,False,False,1,1,0,0,0.419359,PERLU VERIFIKASI,model
+258,1,224,0.174,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.94191,HOAKS,model
+259,1,193,0.2308,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.973421,HOAKS,model
+260,0,393,0.1503,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.983581,HOAKS,model
+261,1,588,0.1583,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.998337,HOAKS,model
+262,1,169,0.1828,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.996846,HOAKS,model
+263,1,588,0.1447,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.938185,HOAKS,model
+264,1,100,0.2065,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.999812,HOAKS,model
+265,1,245,0.2059,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.691951,HOAKS,model
+266,1,706,0.1452,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.997709,HOAKS,model
+267,1,97,0.207,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.999831,HOAKS,model
+268,1,506,0.1639,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.997452,HOAKS,model
+269,0,138,0.1771,0.0,TurnBackHoax,1,False,False,1,1,1,0,0.585491,HOAKS,model
+270,0,156,0.1765,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.985749,HOAKS,model
+271,1,183,0.1856,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.917066,HOAKS,model
+272,1,312,0.1368,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.761019,HOAKS,model
+273,1,505,0.1641,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.997431,HOAKS,model
+274,0,307,0.1374,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.754526,HOAKS,model
+275,0,457,0.1435,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.977811,HOAKS,model
+276,1,457,0.1603,0.0,Tempo,0,False,False,1,1,1,1,0.724806,HOAKS,model
+277,1,396,0.1594,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.940785,HOAKS,model
+278,0,154,0.224,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.783217,HOAKS,model
+279,1,230,0.1721,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.932075,HOAKS,model
+280,1,146,0.1913,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.852007,HOAKS,model
+281,1,203,0.2124,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.831299,HOAKS,model
+282,0,452,0.1355,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.923684,HOAKS,model
+283,1,243,0.208,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.68997,HOAKS,model
+284,1,585,0.1456,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.934301,HOAKS,model
+285,0,452,0.1333,0.0,TurnBackHoax,1,False,False,1,1,0,0,0.344312,PERLU VERIFIKASI,model
+286,0,482,0.1325,0.0,TurnBackHoax,1,False,False,1,1,0,0,0.318745,PERLU VERIFIKASI,model
+287,1,627,0.1272,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.852256,HOAKS,model
+288,0,585,0.1329,0.0,TurnBackHoax,1,False,False,1,1,0,0,0.450552,PERLU VERIFIKASI,model
+289,1,480,0.1288,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.956882,HOAKS,model
+290,1,618,0.1587,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.983364,HOAKS,model
+291,1,155,0.1618,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.943048,HOAKS,model
+292,1,285,0.1407,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.828851,HOAKS,model
+293,0,306,0.1293,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.916643,HOAKS,model
+294,0,504,0.138,0.0,TurnBackHoax,1,False,False,1,1,1,0,0.493526,PERLU VERIFIKASI,model
+295,0,195,0.1708,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.977309,HOAKS,model
+296,0,200,0.1371,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.953336,HOAKS,model
+297,0,272,0.1692,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.854161,HOAKS,model
+298,0,481,0.1334,0.0,TurnBackHoax,1,False,False,1,1,0,0,0.320915,PERLU VERIFIKASI,model
+299,0,464,0.1609,0.0,Tempo,0,False,False,1,1,1,1,0.753418,HOAKS,model
+300,0,252,0.413,0.0,TurnBackHoax,1,False,False,1,1,0,0,0.180941,VALID,model
+301,1,285,0.2255,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.765726,HOAKS,model
+302,0,118,0.4434,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.958698,HOAKS,model
+303,0,304,0.3104,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.844564,HOAKS,model
+304,0,163,0.3597,0.0063,TurnBackHoax,1,False,False,1,1,1,1,0.82241,HOAKS,model
+305,1,157,0.4134,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.730554,HOAKS,model
+306,0,146,0.3826,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.956829,HOAKS,model
+307,0,389,0.3047,0.0,TurnBackHoax,1,False,False,1,1,0,0,0.302876,PERLU VERIFIKASI,model
+308,1,132,0.4588,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.997833,HOAKS,model
+309,1,381,0.3505,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.670009,HOAKS,model
+310,0,208,0.3627,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.939747,HOAKS,model
+311,1,192,0.2576,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.873528,HOAKS,model
+312,0,484,0.3715,0.0021,TurnBackHoax,1,False,False,1,1,1,1,0.666949,HOAKS,model
+313,1,161,0.4134,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.730554,HOAKS,model
+314,0,154,0.3514,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.976294,HOAKS,model
+315,0,435,0.294,0.0,TurnBackHoax,1,False,False,0,0,0,0,0.00958,VALID,model
+316,0,218,0.2596,0.0,TurnBackHoax,1,False,False,1,1,0,0,0.22892,PERLU VERIFIKASI,model
+317,0,239,0.4251,0.0085,TurnBackHoax,1,False,False,1,1,1,1,0.657015,HOAKS,model
+318,0,186,0.394,0.0055,TurnBackHoax,1,False,False,1,1,1,1,0.880271,HOAKS,model
+319,0,114,0.4693,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.958724,HOAKS,model
+320,0,234,0.3556,0.0087,TurnBackHoax,1,False,False,1,1,0,0,0.344428,PERLU VERIFIKASI,model
+321,0,171,0.3518,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.7453,HOAKS,model
+322,0,303,0.2874,0.0,TurnBackHoax,1,False,False,1,1,0,0,0.342562,PERLU VERIFIKASI,model
+323,0,215,0.2625,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.814317,HOAKS,model
+324,0,179,0.4024,0.0057,TurnBackHoax,1,False,False,1,1,1,1,0.919006,HOAKS,model
+325,0,137,0.3996,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.742637,HOAKS,model
+326,0,260,0.2709,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.80528,HOAKS,model
+327,0,157,0.4158,0.0065,TurnBackHoax,1,False,False,1,1,1,1,0.949214,HOAKS,model
+328,0,147,0.4276,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.764002,HOAKS,model
+329,1,198,0.2742,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.947224,HOAKS,model
+330,1,148,0.4053,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.934917,HOAKS,model
+331,1,182,0.4342,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.711775,HOAKS,model
+332,1,332,0.346,0.0,TurnBackHoax,1,False,False,1,1,0,0,0.187346,VALID,model
+333,1,242,0.2955,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.680224,HOAKS,model
+334,1,160,0.3143,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.934508,HOAKS,model
+335,1,233,0.349,0.0,TurnBackHoax,1,False,False,1,1,0,0,0.310292,PERLU VERIFIKASI,model
+336,1,146,0.3987,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.98366,HOAKS,model
+337,1,608,0.2674,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.89065,HOAKS,model
+338,1,165,0.4508,0.0063,TurnBackHoax,1,False,False,1,1,1,0,0.600149,HOAKS,model
+339,1,221,0.3627,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.894607,HOAKS,model
+340,1,345,0.3343,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.794707,HOAKS,model
+341,0,247,0.3918,0.0,TurnBackHoax,1,False,False,1,1,0,0,0.256827,PERLU VERIFIKASI,model
+342,0,234,0.427,0.0087,TurnBackHoax,1,False,False,1,1,1,1,0.708097,HOAKS,model
+343,0,344,0.3526,0.0029,TurnBackHoax,1,False,False,1,1,0,0,0.488514,PERLU VERIFIKASI,model
+344,0,268,0.3629,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.740223,HOAKS,model
+345,0,103,0.4101,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.997573,HOAKS,model
+346,0,492,0.3851,0.0,TurnBackHoax,1,False,False,1,1,0,0,0.527233,HOAKS,model
+347,0,263,0.3731,0.0118,TurnBackHoax,1,False,False,1,1,1,0,0.619271,HOAKS,model
+348,0,492,0.3253,0.0062,TurnBackHoax,1,False,False,1,1,0,0,0.019999,VALID,model
+349,0,175,0.3483,0.0,TurnBackHoax,1,False,False,1,1,0,0,0.244128,PERLU VERIFIKASI,model
+350,0,319,0.3556,0.0,TurnBackHoax,1,False,False,1,1,0,0,0.223958,PERLU VERIFIKASI,model
+351,0,172,0.3901,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.996958,HOAKS,model
+352,0,481,0.3997,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.877522,HOAKS,model
+353,0,351,0.4227,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.829803,HOAKS,model
+354,0,281,0.4315,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.989939,HOAKS,model
+355,0,339,0.3644,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.925501,HOAKS,model
+356,0,698,0.3476,0.0,TurnBackHoax,1,False,False,1,1,0,0,0.019054,VALID,model
+357,0,333,0.403,0.0061,TurnBackHoax,1,False,False,1,1,1,1,0.999313,HOAKS,model
+358,0,382,0.3077,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.901894,HOAKS,model
+359,0,995,0.1869,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.911492,HOAKS,model
+360,0,1263,0.1915,0.0,TurnBackHoax,1,False,False,1,1,0,0,0.333955,PERLU VERIFIKASI,model
+361,1,715,0.2851,0.0042,TurnBackHoax,1,False,False,1,1,1,1,0.675681,HOAKS,model
+362,0,903,0.2694,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.657703,HOAKS,model
+363,0,392,0.395,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.996391,HOAKS,model
+364,1,308,0.5674,0.1316,TurnBackHoax,1,False,False,1,1,1,1,0.942689,HOAKS,model
+365,1,258,0.6936,0.2638,TurnBackHoax,1,False,False,1,1,1,1,0.973194,HOAKS,model
+366,1,290,0.2062,0.0,TurnBackHoax,1,False,False,1,1,1,0,0.574954,HOAKS,model
+367,1,367,0.3854,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.749809,HOAKS,model
+368,0,470,0.3564,0.0,TurnBackHoax,1,False,False,1,1,1,0,0.494245,PERLU VERIFIKASI,model
+369,0,817,0.2237,0.0,TurnBackHoax,1,False,False,1,1,1,0,0.465682,PERLU VERIFIKASI,model
+370,0,251,0.3574,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.988864,HOAKS,model
+371,1,288,0.2063,0.0,TurnBackHoax,1,False,False,1,1,1,0,0.577235,HOAKS,model
+372,1,101,0.4606,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.981942,HOAKS,model
+373,0,304,0.4345,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.997089,HOAKS,model
+374,1,197,0.1951,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.765863,HOAKS,model
+375,0,480,0.3697,0.0,TurnBackHoax,1,False,False,1,1,0,0,0.08748,VALID,model
+376,1,170,0.3909,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.996888,HOAKS,model
+377,1,287,0.7781,0.3178,TurnBackHoax,1,False,False,1,1,1,1,0.994789,HOAKS,model
+378,1,532,0.3737,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.744864,HOAKS,model
+379,1,1209,0.3247,0.0,TurnBackHoax,1,False,False,1,1,0,0,0.132035,VALID,model
+380,1,302,0.257,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.913045,HOAKS,model
+381,1,737,0.1844,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.773914,HOAKS,model
+382,0,275,0.4291,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.991325,HOAKS,model
+383,1,91,0.8481,0.908,TurnBackHoax,1,True,False,1,1,1,1,0.991408,HOAKS,model
+384,0,312,0.3574,0.0,TurnBackHoax,1,False,False,1,1,0,0,0.209852,PERLU VERIFIKASI,model
+385,0,186,0.3689,0.0165,TurnBackHoax,1,False,False,1,1,1,1,0.999163,HOAKS,model
+386,1,168,0.2451,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.909745,HOAKS,model
+387,1,934,0.3839,0.0066,TurnBackHoax,1,False,False,1,1,1,1,0.964256,HOAKS,model
+388,0,461,0.2678,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.994083,HOAKS,model
+389,0,346,0.3782,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.998305,HOAKS,model
+390,0,484,0.398,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.882346,HOAKS,model
+391,0,293,0.4115,0.0104,TurnBackHoax,1,False,False,1,1,1,1,0.993293,HOAKS,model
+392,1,286,0.5175,0.0,TurnBackHoax,1,False,False,1,1,0,0,0.611891,HOAKS,model
+393,0,173,0.4395,0.0118,TurnBackHoax,1,False,False,1,1,1,1,0.820251,HOAKS,model
+394,0,303,0.3517,0.0,TurnBackHoax,1,False,False,1,1,0,0,0.248279,PERLU VERIFIKASI,model
+395,0,288,0.3175,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.875954,HOAKS,model
+396,0,260,0.3532,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.992482,HOAKS,model
+397,1,373,0.376,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.685331,HOAKS,model
+398,0,288,0.2044,0.0,TurnBackHoax,1,False,False,1,1,1,0,0.529364,HOAKS,model
+399,1,217,0.3734,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.956761,HOAKS,model
+400,0,175,0.2749,0.0058,TurnBackHoax,1,False,False,1,1,1,1,0.95013,HOAKS,model
+401,0,183,0.2701,0.0,TurnBackHoax,1,False,False,1,1,0,0,0.336169,PERLU VERIFIKASI,model
+402,0,184,0.2844,0.0,TurnBackHoax,1,False,False,1,1,0,0,0.391333,PERLU VERIFIKASI,model
+403,0,182,0.2944,0.0,TurnBackHoax,1,False,False,1,1,0,0,0.585102,HOAKS,model
+404,0,296,0.3202,0.0,TurnBackHoax,1,False,False,1,1,1,0,0.360163,PERLU VERIFIKASI,model
+405,0,172,0.2097,0.0,TurnBackHoax,1,False,False,0,0,0,0,0.064978,VALID,model
+406,1,189,0.3678,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.966022,HOAKS,model
+407,0,168,0.2376,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.67116,HOAKS,model
+408,0,819,0.4224,0.0039,TurnBackHoax,1,False,False,1,1,1,1,0.855297,HOAKS,model
+409,1,580,0.3144,0.0035,TurnBackHoax,1,False,False,1,1,1,0,0.505132,HOAKS,model
+410,1,98,0.2165,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.998846,HOAKS,model
+411,0,745,0.2742,0.0,TurnBackHoax,1,False,False,1,1,0,0,0.019185,VALID,model
+412,0,160,0.2885,0.0128,TurnBackHoax,1,False,False,1,1,1,1,0.729858,HOAKS,model
+413,0,473,0.3279,0.0064,TurnBackHoax,1,False,False,1,1,0,0,0.011514,VALID,model
+414,0,494,0.2947,0.0042,TurnBackHoax,1,False,False,1,1,0,0,0.394477,PERLU VERIFIKASI,model
+415,0,279,0.3914,0.0037,TurnBackHoax,1,False,False,1,1,1,1,0.723397,HOAKS,model
+416,0,279,0.2927,0.0,TurnBackHoax,1,False,False,1,1,0,0,0.516323,HOAKS,model
+417,0,311,0.3316,0.0065,TurnBackHoax,1,False,False,1,1,0,0,0.318228,PERLU VERIFIKASI,model
+418,0,330,0.3061,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.857698,HOAKS,model
+419,0,174,0.2726,0.0,TurnBackHoax,1,False,False,1,1,0,0,0.384523,PERLU VERIFIKASI,model
+420,0,324,0.4066,0.0094,TurnBackHoax,1,False,False,1,1,0,0,0.159354,VALID,model
+421,0,277,0.3922,0.0038,TurnBackHoax,1,False,False,1,1,1,1,0.725208,HOAKS,model
+422,0,322,0.3458,0.0032,TurnBackHoax,1,False,False,1,1,0,0,0.071834,VALID,model
+423,1,398,0.3955,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.894925,HOAKS,model
+424,1,313,0.3191,0.0032,TurnBackHoax,1,False,False,1,1,1,1,0.990535,HOAKS,model
+425,0,296,0.3205,0.0,TurnBackHoax,1,False,False,1,1,1,0,0.450383,PERLU VERIFIKASI,model
+426,0,305,0.3639,0.0067,TurnBackHoax,1,False,False,1,1,1,0,0.498736,PERLU VERIFIKASI,model
+427,0,182,0.3081,0.0056,TurnBackHoax,1,False,False,1,1,0,0,0.154604,VALID,model
+428,0,232,0.4241,0.0307,TurnBackHoax,1,False,False,1,1,1,0,0.300228,PERLU VERIFIKASI,model
+429,0,182,0.272,0.0,TurnBackHoax,1,False,False,1,1,0,0,0.321324,PERLU VERIFIKASI,model
+430,1,161,0.3482,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.956106,HOAKS,model
+431,0,292,0.3218,0.0,TurnBackHoax,1,False,False,1,1,1,0,0.372278,PERLU VERIFIKASI,model
+432,1,331,0.3081,0.0031,TurnBackHoax,1,False,False,1,1,1,1,0.99815,HOAKS,model
+433,1,189,0.3658,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.964298,HOAKS,model
+434,0,308,0.3318,0.0,TurnBackHoax,1,False,False,1,1,0,0,0.059783,VALID,model
+435,0,201,0.3098,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.686405,HOAKS,model
+436,0,216,0.3982,0.0283,TurnBackHoax,1,False,False,1,1,1,0,0.454487,PERLU VERIFIKASI,model
+437,0,184,0.2693,0.0,TurnBackHoax,1,False,False,1,1,0,0,0.336096,PERLU VERIFIKASI,model
+438,1,135,0.3347,0.0229,TurnBackHoax,1,False,False,1,1,1,1,0.882448,HOAKS,model
+439,0,135,0.2864,0.0382,TurnBackHoax,1,False,False,1,1,0,0,0.479331,PERLU VERIFIKASI,model
+440,0,219,0.1802,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.999928,HOAKS,model
+441,0,81,0.3084,0.0132,TurnBackHoax,1,False,False,1,1,1,1,0.846599,HOAKS,model
+442,0,324,0.336,0.0,TurnBackHoax,1,False,False,1,1,0,0,0.07314,VALID,model
+443,0,169,0.3484,0.0182,TurnBackHoax,1,False,False,1,1,0,0,0.33561,PERLU VERIFIKASI,model
+444,0,152,0.2053,0.0,TurnBackHoax,1,False,False,0,0,1,1,0.711986,HOAKS,model
+445,0,431,0.3154,0.0025,TurnBackHoax,1,False,False,1,1,0,0,0.165604,VALID,model
+446,0,378,0.3284,0.0027,TurnBackHoax,1,False,False,0,0,0,0,0.009192,VALID,model
+447,0,201,0.3098,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.748552,HOAKS,model
+448,0,118,0.2765,0.0088,TurnBackHoax,1,False,False,1,1,1,1,0.964268,HOAKS,model
+449,0,269,0.283,0.0,Kompas,0,False,False,1,1,0,0,0.242728,PERLU VERIFIKASI,model
+450,0,300,0.1495,0.0,CNN Indonesia,0,False,False,0,0,0,0,0.005182,VALID,model
+451,0,344,0.1676,0.0,Kompas,0,False,False,0,0,0,0,0.033329,VALID,model
+452,0,252,0.1647,0.0,Kompas,0,False,False,0,0,0,0,0.003012,VALID,model
+453,0,228,0.1344,0.0,Tempo,0,False,False,0,0,0,0,0.019449,VALID,model
+454,1,492,0.1665,0.002,Tempo,0,False,False,0,0,0,0,0.001116,VALID,model
+455,1,224,0.1586,0.0,Kompas,0,False,False,1,1,1,1,0.89356,HOAKS,model
+456,0,278,0.1839,0.0,Kompas,0,False,False,0,0,0,0,0.060437,VALID,model
+457,1,310,0.1435,0.0,CNN Indonesia,0,False,False,0,0,0,0,0.006899,VALID,model
+458,0,258,0.1473,0.0,Tempo,0,False,False,0,0,0,0,0.024544,VALID,model
+459,0,298,0.17,0.0,Tempo,0,False,False,0,0,0,0,0.029705,VALID,model
+460,0,377,0.1718,0.0,Kompas,0,False,False,0,0,0,0,0.00955,VALID,model
+461,1,181,0.159,0.0,Kompas,0,False,False,0,0,0,0,0.125625,VALID,model
+462,1,236,0.1643,0.0,Tempo,0,False,False,0,0,0,0,0.001468,VALID,model
+463,0,229,0.134,0.0,Tempo,0,False,False,0,0,0,0,0.016907,VALID,model
+464,1,243,0.1737,0.0,Tempo,0,False,False,0,0,0,0,0.011817,VALID,model
+465,1,475,0.1784,0.0021,Kompas,0,False,False,0,0,0,0,0.014274,VALID,model
+466,1,387,0.1715,0.0,Kompas,0,False,False,0,0,0,0,0.007379,VALID,model
+467,1,281,0.2083,0.0,Kompas,0,False,False,0,0,0,0,0.09317,VALID,model
+468,1,98,0.1815,0.0,CNN Indonesia,0,False,False,0,0,0,0,0.107271,VALID,model
+469,0,378,0.1657,0.0,Kompas,0,False,False,0,0,0,0,0.011133,VALID,model
+470,1,831,0.168,0.0012,Tempo,0,False,False,0,0,0,0,6.3e-05,VALID,model
+471,0,486,0.1522,0.0042,Kompas,0,False,False,0,0,0,0,0.022902,VALID,model
+472,0,377,0.1721,0.0,Kompas,0,False,False,0,0,0,0,0.008634,VALID,model
+473,0,235,0.1628,0.0,Kompas,0,False,False,0,0,0,0,0.042593,VALID,model
+474,0,258,0.1551,0.0,Kompas,0,False,False,0,0,0,0,0.090321,VALID,model
+475,0,544,0.1821,0.0,Kompas,0,False,False,0,0,0,0,0.000177,VALID,model
+476,1,123,0.1768,0.0,Kompas,0,False,False,0,0,1,0,0.483719,PERLU VERIFIKASI,model
+477,0,307,0.1694,0.0,Tempo,0,False,False,0,0,0,0,0.036018,VALID,model
+478,0,218,0.1316,0.0,Tempo,0,False,False,0,0,0,0,0.007444,VALID,model
+479,1,329,0.1502,0.0,Kompas,0,False,False,0,0,0,0,0.004542,VALID,model
+480,1,805,0.2248,0.0375,TurnBackHoax,1,False,False,0,0,0,0,0.238239,PERLU VERIFIKASI,model
+481,0,573,0.1684,0.0,Kompas,0,False,False,0,0,0,0,0.030957,VALID,model
+482,1,208,0.1675,0.0,Kompas,0,False,False,0,0,0,0,0.061875,VALID,model
+483,1,237,0.1668,0.0086,CNN Indonesia,0,False,False,0,0,0,0,0.001386,VALID,model
+484,1,248,0.1638,0.0082,Kompas,0,False,False,0,0,0,0,0.000303,VALID,model
+485,0,232,0.1588,0.0,Kompas,0,False,False,0,0,0,0,0.010828,VALID,model
+486,1,198,0.1512,0.0,CNN Indonesia,0,False,False,0,0,0,0,0.158783,VALID,model
+487,0,425,0.1511,0.0,Kompas,0,False,False,0,0,0,0,0.007003,VALID,model
+488,1,464,0.1471,0.0,Tempo,0,False,False,0,0,0,0,0.000166,VALID,model
+489,0,282,0.1753,0.0,Tempo,0,False,False,0,0,0,0,0.027613,VALID,model
+490,0,407,0.1754,0.0025,Kompas,0,False,False,0,0,0,0,0.006117,VALID,model
+491,1,295,0.1709,0.0,Kompas,0,False,False,0,0,0,0,0.036201,VALID,model
+492,0,261,0.1551,0.0,Kompas,0,False,False,0,0,0,0,0.156751,VALID,model
+493,0,227,0.1541,0.0,Kompas,0,False,False,0,0,0,0,0.067376,VALID,model
+494,0,369,0.1734,0.0,Kompas,0,False,False,0,0,0,0,0.011725,VALID,model
+495,1,610,0.1457,0.0149,Tempo,0,False,False,0,0,0,0,0.003581,VALID,model
+496,0,369,0.1737,0.0,Kompas,0,False,False,0,0,0,0,0.010257,VALID,model
+497,0,438,0.1403,0.0023,Tempo,0,False,False,0,0,0,0,0.019458,VALID,model
+498,0,251,0.1544,0.0,Tempo,0,False,False,0,0,0,0,0.019812,VALID,model
+499,0,270,0.1602,0.0,Kompas,0,False,False,0,0,0,0,0.005742,VALID,model
+500,1,161,0.2096,0.0,Kompas,0,False,False,0,0,0,0,0.299027,PERLU VERIFIKASI,model
+501,1,442,0.1995,0.0,CNN Indonesia,0,False,False,0,0,0,0,0.010509,VALID,model
+502,1,247,0.1554,0.0,Kompas,0,False,False,0,0,0,0,0.60667,HOAKS,model
+503,0,180,0.1777,0.0057,Kompas,0,False,False,0,0,0,0,0.184502,VALID,model
+504,0,344,0.1636,0.004,CNN Indonesia,0,False,False,0,0,0,0,0.332552,PERLU VERIFIKASI,model
+505,0,225,0.1939,0.0092,CNN Indonesia,0,False,False,0,0,0,0,0.063926,VALID,model
+506,0,341,0.1912,0.003,TurnBackHoax,1,False,False,0,0,0,0,0.585345,HOAKS,model
+507,1,332,0.176,0.0,CNN Indonesia,0,False,False,0,0,0,0,0.022845,VALID,model
+508,1,288,0.2007,0.0,Kompas,0,False,False,1,1,0,0,0.527169,HOAKS,model
+509,1,169,0.2101,0.0061,Kompas,0,False,False,0,0,0,0,0.074378,VALID,model
+510,1,365,0.1769,0.0028,TurnBackHoax,1,False,False,0,0,0,0,0.069312,VALID,model
+511,0,429,0.1904,0.0071,Kompas,0,False,False,0,0,0,0,0.011962,VALID,model
+512,1,285,0.2136,0.0,Kompas,0,False,False,0,0,0,0,0.009392,VALID,model
+513,1,395,0.1982,0.0026,TurnBackHoax,1,False,False,0,0,0,0,0.151193,VALID,model
+514,1,178,0.193,0.0,TurnBackHoax,1,False,False,0,0,1,1,0.670008,HOAKS,model
+515,1,166,0.2094,0.0062,Kompas,0,False,False,0,0,0,0,0.157801,VALID,model
+516,1,385,0.1755,0.0026,TurnBackHoax,1,False,False,0,0,0,0,0.073868,VALID,model
+517,0,292,0.2006,0.0,CNN Indonesia,0,False,False,0,0,0,0,0.021957,VALID,model
+518,1,170,0.1775,0.0,TurnBackHoax,1,False,False,0,0,0,0,0.273927,PERLU VERIFIKASI,model
+519,0,149,0.1613,0.0,Kompas,0,False,False,0,0,0,0,0.390516,PERLU VERIFIKASI,model
+520,0,282,0.199,0.0,Kompas,0,False,False,0,0,0,0,0.499354,PERLU VERIFIKASI,model
+521,0,260,0.1645,0.0039,TurnBackHoax,1,False,False,1,1,0,0,0.536754,HOAKS,model
+522,1,141,0.1894,0.0,CNN Indonesia,0,False,False,0,0,0,0,0.079793,VALID,model
+523,1,256,0.2107,0.004,Kompas,0,False,False,0,0,0,0,0.020535,VALID,model
+524,1,289,0.1824,0.0,Kompas,0,False,False,1,1,0,0,0.132726,VALID,model
+525,1,544,0.1626,0.0,CNN Indonesia,0,False,False,0,0,0,0,0.034108,VALID,model
+526,1,302,0.1742,0.0,CNN Indonesia,0,False,False,0,0,0,0,0.033963,VALID,model
+527,1,580,0.1894,0.0,Tempo,0,False,False,0,0,0,0,0.000467,VALID,model
+528,1,228,0.1696,0.0045,Kompas,0,False,False,0,0,0,0,0.122226,VALID,model
+529,1,304,0.2307,0.01,CNN Indonesia,0,False,False,0,0,0,0,0.002175,VALID,model
+530,1,375,0.1997,0.0,Tempo,0,False,False,0,0,0,0,0.093831,VALID,model
+531,0,267,0.2095,0.0,TurnBackHoax,1,False,False,0,0,0,0,0.099289,VALID,model
+532,1,252,0.1823,0.004,TurnBackHoax,1,False,False,1,1,0,1,0.717566,HOAKS,model
+533,1,241,0.1808,0.0042,TurnBackHoax,1,False,False,0,0,0,0,0.106127,VALID,model
+534,1,274,0.2024,0.0,Kompas,0,False,False,0,1,0,1,0.639401,HOAKS,model
+535,0,217,0.2117,0.0047,TurnBackHoax,1,False,False,1,1,0,0,0.476317,PERLU VERIFIKASI,model
+536,0,410,0.206,0.0,TurnBackHoax,1,False,False,0,0,0,0,0.009085,VALID,model
+537,1,147,0.1825,0.007,Kompas,0,False,False,1,1,1,1,0.910247,HOAKS,model
+538,0,336,0.1892,0.003,TurnBackHoax,1,False,False,0,0,0,0,0.32046,PERLU VERIFIKASI,model
+539,0,297,0.1957,0.0034,TurnBackHoax,1,False,False,0,0,0,0,0.243621,PERLU VERIFIKASI,model
+540,0,327,0.1881,0.0031,TurnBackHoax,1,False,False,0,0,0,0,0.2844,PERLU VERIFIKASI,model
+541,0,468,0.185,0.0022,CNN Indonesia,0,False,False,0,0,0,0,0.005561,VALID,model
+542,0,207,0.1901,0.0,TurnBackHoax,1,False,False,1,1,0,0,0.410593,PERLU VERIFIKASI,model
+543,1,310,0.2018,0.0033,TurnBackHoax,1,False,False,0,0,0,0,0.169278,VALID,model
+544,0,336,0.2018,0.0,TurnBackHoax,1,False,False,1,1,1,1,0.778075,HOAKS,model
+545,0,413,0.2044,0.0,TurnBackHoax,1,False,False,0,0,0,0,0.040575,VALID,model
+546,0,283,0.2022,0.0,Kompas,0,False,False,1,1,1,0,0.606442,HOAKS,model
+547,0,494,0.1774,0.0041,TurnBackHoax,1,False,False,1,1,0,0,0.295059,PERLU VERIFIKASI,model
+548,0,507,0.1543,0.0,Tempo,0,False,False,1,1,1,0,0.561412,HOAKS,model
+549,0,327,0.1877,0.0031,TurnBackHoax,1,False,False,0,0,0,0,0.338031,PERLU VERIFIKASI,model
+550,1,365,0.2542,0.0028,Tempo,0,False,False,0,0,0,0,0.008836,VALID,model
+551,0,155,0.2051,0.0,Tempo,0,False,False,0,0,0,0,0.291677,PERLU VERIFIKASI,model
+552,0,186,0.2753,0.0,Kompas,0,False,False,0,0,0,0,0.116649,VALID,model
+553,0,181,0.2713,0.0,Tempo,0,False,False,0,0,0,0,0.180755,VALID,model
+554,0,160,0.3054,0.0064,Kompas,0,False,False,0,0,1,1,0.695139,HOAKS,model
+555,1,926,0.266,0.0022,Kompas,0,False,False,0,0,0,0,4.1e-05,VALID,model
+556,1,257,0.1931,0.0119,TurnBackHoax,1,False,False,0,0,0,0,0.010888,VALID,model
+557,0,209,0.2791,0.0,Kompas,0,False,False,0,0,0,0,0.078219,VALID,model
+558,0,353,0.2681,0.0029,Kompas,0,False,False,0,0,0,0,0.031325,VALID,model
+559,0,353,0.2647,0.0,Kompas,0,False,False,0,0,0,0,0.007986,VALID,model
+560,0,183,0.3028,0.0,Kompas,0,False,False,0,0,0,0,0.266352,PERLU VERIFIKASI,model
+561,0,282,0.3086,0.018,Kompas,0,False,False,0,0,0,0,0.010207,VALID,model
+562,0,177,0.195,0.0118,CNN Indonesia,0,False,False,0,0,0,0,0.020685,VALID,model
+563,1,405,0.2456,0.0025,Tempo,0,False,False,0,0,0,0,0.001155,VALID,model
+564,0,276,0.3301,0.0644,Tempo,0,False,False,0,0,0,0,0.009057,VALID,model
+565,0,165,0.2071,0.0127,Kompas,0,False,False,0,0,0,0,0.032192,VALID,model
+566,0,169,0.2052,0.0123,Kompas,0,False,False,0,0,0,0,0.021773,VALID,model
+567,1,387,0.2496,0.0131,Tempo,0,False,False,0,0,0,0,0.001405,VALID,model
+568,1,379,0.2456,0.0027,Tempo,0,False,False,0,0,0,0,0.002394,VALID,model
+569,1,404,0.2392,0.0025,Tempo,0,False,False,0,0,0,0,0.001641,VALID,model
+570,1,166,0.2287,0.0185,TurnBackHoax,1,False,False,0,0,0,0,0.406304,PERLU VERIFIKASI,model
+571,1,348,0.2536,0.0029,Tempo,0,False,False,0,0,0,0,0.001738,VALID,model
+572,1,266,0.1667,0.0,CNN Indonesia,0,False,False,0,0,0,0,0.041207,VALID,model
+573,1,997,0.2416,0.002,Kompas,0,False,False,0,0,0,0,0.000106,VALID,model
+574,1,139,0.227,0.0,Kompas,0,False,False,0,0,0,0,0.289125,PERLU VERIFIKASI,model
+575,0,217,0.3565,0.0047,Kompas,0,False,False,0,0,0,0,0.074779,VALID,model
+576,0,180,0.2543,0.0,CNN Indonesia,0,False,False,0,0,0,0,0.05064,VALID,model
+577,0,161,0.2439,0.0,Tempo,0,False,False,0,0,1,0,0.608014,HOAKS,model
+578,0,176,0.1926,0.0118,Kompas,0,False,False,0,0,0,0,0.013133,VALID,model
+579,0,169,0.2064,0.0123,Kompas,0,False,False,0,0,0,0,0.043825,VALID,model
+580,0,166,0.2707,0.0,Kompas,0,False,False,0,0,0,0,0.30844,PERLU VERIFIKASI,model
+581,0,154,0.2116,0.0136,Kompas,0,False,False,0,0,0,0,0.125434,VALID,model
+582,1,404,0.2466,0.0025,Tempo,0,False,False,0,0,0,0,0.001004,VALID,model
+583,0,167,0.2076,0.0125,Kompas,0,False,False,0,0,0,0,0.023417,VALID,model
+584,0,392,0.2812,0.0026,Kompas,0,False,False,0,0,0,0,0.01221,VALID,model
+585,0,169,0.21,0.0123,Kompas,0,False,False,0,0,0,0,0.034325,VALID,model
+586,0,170,0.2005,0.0123,Kompas,0,False,False,0,0,0,0,0.023081,VALID,model
+587,0,171,0.2531,0.0061,Kompas,0,False,False,0,0,0,0,0.28203,PERLU VERIFIKASI,model
+588,0,167,0.1905,0.0125,Kompas,0,False,False,0,0,0,0,0.018572,VALID,model
+589,0,201,0.2829,0.0,Kompas,0,False,False,0,0,0,0,0.122272,VALID,model
+590,0,235,0.2964,0.0786,Tempo,0,False,False,0,0,0,0,0.013119,VALID,model
+591,0,157,0.2986,0.0927,Tempo,0,False,False,0,0,0,0,0.010377,VALID,model
+592,0,149,0.2073,0.0141,Kompas,0,False,False,0,0,0,0,0.040742,VALID,model
+593,0,165,0.2038,0.0127,Kompas,0,False,False,0,0,0,0,0.036675,VALID,model
+594,0,233,0.2885,0.0793,Tempo,0,False,False,0,0,0,0,0.016924,VALID,model
+595,0,160,0.2031,0.0131,Kompas,0,False,False,0,0,0,0,0.042533,VALID,model
+596,0,170,0.2049,0.0123,Kompas,0,False,False,0,0,0,0,0.022338,VALID,model
+597,0,187,0.2377,0.0057,Kompas,0,False,False,0,0,0,0,0.362785,PERLU VERIFIKASI,model
+598,0,191,0.27,0.0,Kompas,0,False,False,0,0,0,0,0.254613,PERLU VERIFIKASI,model
+599,0,183,0.1959,0.0057,Kompas,0,False,False,0,0,0,0,0.01032,VALID,model

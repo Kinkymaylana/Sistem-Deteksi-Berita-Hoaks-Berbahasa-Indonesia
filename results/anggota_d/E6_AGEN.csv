@@ -1,0 +1,2 @@
+data,n,coverage,ditolak,macro_f1_yang_diputuskan,macro_f1_ci_95_yang_diputuskan,salah_tuduh_fp,hoaks_lolos_fn,kerugian_harapan,kerugian_tanpa_agen_ambang_biaya,tau_rendah,tau_tinggi,lapisan_model,keputusan_HOAKS,keputusan_VALID,keputusan_PERLU_VERIFIKASI
+eksternal tanpa irisan,599,0.8347,99,0.479148,"[0.4374, 0.5234]",191,68,1.3706,1.4341,0.2,0.5,599,330,170,99
