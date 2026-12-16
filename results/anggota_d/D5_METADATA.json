@@ -1,0 +1,44 @@
+{
+ "eksperimen": "D5 apple-to-apple dengan penelitian sebelumnya (Fase 2.2)",
+ "dataset_file": "DATASET_V3_1_KANDIDAT_OPERASIONAL.csv",
+ "dataset_sha256": "a790c0a6175455f385529f98a48dbd5ee8d939805494168ad698bd56343bb295",
+ "split_dibaca": [
+  "LATIH",
+  "VALIDASI"
+ ],
+ "uji_dibaca": false,
+ "tfidf": {
+  "ngram_range": [
+   1,
+   2
+  ],
+  "min_df": 2,
+  "sublinear_tf": true,
+  "max_features": 200000
+ },
+ "model": {
+  "ComplementNB": {
+   "alpha": 0.1
+  },
+  "LinearSVM": {
+   "C": 1.0,
+   "class_weight": "balanced",
+   "max_iter": 3000
+  }
+ },
+ "seed": 42,
+ "n_seed_s2": 10,
+ "n_per_kelas_s2": 911,
+ "metrik": "src/evaluate.py calculate_metrics (tanpa y_prob) + sklearn roc_auc_score",
+ "catatan_roc_auc": "NB: predict_proba; SVM: decision_function (AUC hanya butuh urutan skor)",
+ "penyimpangan_dari_makalah": {
+  "semua": "model pembanding (CNN, LSTM, GRU, IndoBERT) diganti TF-IDF + NB/SVM; yang disamakan adalah data, pembersihan, penyeimbangan, split, dan metrik",
+  "S1": "stopword removal, lemmatization, dan filter frekuensi token tidak diulang",
+  "S2": "split 70/15/15 Tobing diganti LATIH/VALIDASI kelompok; ukuran latih disamakan",
+  "S3": "SMOTE pada vektor FastText diganti duplikasi acak (random oversampling) pada teks, karena TF-IDF dibangun dari teks"
+ },
+ "python": "3.13.18",
+ "scikit_learn": "1.6.1",
+ "durasi_detik": 252.7,
+ "dijalankan": "2026-12-16T13:13:04"
+}
