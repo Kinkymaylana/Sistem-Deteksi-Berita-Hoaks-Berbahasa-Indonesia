@@ -1,0 +1,50 @@
+// Arsitektur agen hibrida - Kelompok 5 PSP 2026GA
+// Render: dot -Tpng -Gdpi=200 arsitektur_agen.dot -o arsitektur_agen.png
+//         dot -Tsvg arsitektur_agen.dot -o arsitektur_agen.svg
+digraph agen {
+  graph [rankdir=TB, fontname="DejaVu Sans", fontsize=13, nodesep=0.45, ranksep=0.42,
+         bgcolor="white", pad=0.3, newrank=true, compound=true];
+  node  [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled",
+         fillcolor="white", color="#5f6b7a", penwidth=1.2, margin="0.18,0.08"];
+  edge  [fontname="DejaVu Sans", fontsize=10, color="#5f6b7a", arrowsize=0.7, penwidth=1.1];
+
+  IN [label=<<b>Masukan</b><br/><font point-size="10">judul + isi berita</font>>, fillcolor="#eef1f5"];
+
+  subgraph cluster_L0 { label=<<b>L0  Persepsi</b>>; labeljust=l; style="rounded,filled"; fillcolor="#f6f8fa"; color="#c9d1d9";
+    PRE [label=<<b>Pembersihan V3.1</b><br/><font point-size="10">clean_news(): buang dateline, &quot;Baca juga&quot;,<br/>kredit foto, tag [SALAH] — sama dengan data latih</font>>];
+  }
+
+  subgraph cluster_L1 { label=<<b>L1  Reaktif</b> (aturan cepat)>; labeljust=l; style="rounded,filled"; fillcolor="#f6f8fa"; color="#c9d1d9";
+    SG [shape=diamond, style="filled", fillcolor="#ffffff", margin="0.05,0.05",
+        label=<<b>scope_guard</b><br/><font point-size="10">&lt; 8 kata atau bukan<br/>bahasa Indonesia?</font>>];
+    FS [shape=diamond, style="filled", fillcolor="#ffffff", margin="0.05,0.05",
+        label=<<b>find_similar</b><br/><font point-size="10">kemiripan kosinus ≥ 0,90<br/>dengan hoaks LATIH?</font>>];
+  }
+
+  subgraph cluster_L2 { label=<<b>L2  Deliberatif</b> (keputusan berbasis biaya)>; labeljust=l; style="rounded,filled"; fillcolor="#f6f8fa"; color="#c9d1d9";
+    M  [label=<<b>TF-IDF (1,2) + LinearSVM</b><br/><font point-size="10">C = 1, class_weight = balanced<br/>dikalibrasi Platt → peluang hoaks p</font>>];
+    CH [shape=diamond, style="filled", fillcolor="#ffffff", margin="0.05,0.05",
+        label=<<b>Aturan Chow</b><br/><font point-size="10">C<sub>FN</sub>=5, C<sub>FP</sub>=2, C<sub>R</sub>=1</font>>];
+  }
+
+  PV  [label=<<b>PERLU VERIFIKASI</b><br/><font point-size="10">serahkan ke pemeriksa manusia</font>>, fillcolor="#fff4d6", color="#b7791f"];
+  HX  [label=<<b>HOAKS</b><br/><font point-size="10">+ tautan hoaks lama yang mirip</font>>, fillcolor="#fde2e1", color="#c0392b"];
+  H   [label=<<b>HOAKS</b>>, fillcolor="#fde2e1", color="#c0392b"];
+  V   [label=<<b>VALID</b>>, fillcolor="#dff3e4", color="#2e7d32"];
+
+  subgraph cluster_L3 { label=<<b>L3  Aktuator</b> (aplikasi Streamlit)>; labeljust=l; labelloc=b; style="rounded,filled"; fillcolor="#f6f8fa"; color="#c9d1d9";
+    UI [label=<<b>Tampilan hasil</b><br/><font point-size="10">label · peluang · alasan · lapisan pemutus<br/>tombol Jelaskan (bobot SVM + LIME) · antrean CSV</font>>, fillcolor="#e8f0fe", color="#3b6fd4"];
+  }
+
+  IN -> PRE -> SG;
+  SG -> FS [label="  tidak"];
+  FS -> M  [label="  tidak"];
+  M  -> CH;
+  SG -> PV [label=" ya", color="#b7791f", fontcolor="#b7791f"];
+  FS -> HX [label=" ya", color="#c0392b", fontcolor="#c0392b"];
+  CH -> V  [label=" p ≤ 0,20", color="#2e7d32", fontcolor="#2e7d32"];
+  CH -> H  [label=" p ≥ 0,50", color="#c0392b", fontcolor="#c0392b"];
+  CH -> PV [label=" 0,20 < p < 0,50", color="#b7791f", fontcolor="#b7791f"];
+  {rank=same; V; H;}
+  V -> UI; H -> UI; HX -> UI; PV -> UI;
+}

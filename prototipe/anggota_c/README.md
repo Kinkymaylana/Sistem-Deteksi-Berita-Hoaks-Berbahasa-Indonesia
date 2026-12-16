@@ -12,7 +12,7 @@ Agen menerima judul dan isi berita, lalu menghasilkan salah satu tindakan: **HOA
 >   - `models/language_rule.json`: τ_bahasa = 0,100; 0,86% teks VALIDASI tertolak.
 >   - `models/similar_index.joblib`: 6.658 hoaks LATIH; τ_mirip = 0,90 dengan precision VALIDASI 11/11.
 >   - `results/paritas_preprocess.csv`: CNN 100%, Kompas 99,4%, Tempo 99,2% identik, sehingga **lulus kriteria ≥ 99%**.
-> - 87 tes otomatis lulus.
+> - 123 tes otomatis lulus, termasuk uji aplikasi versi akhir dengan Streamlit asli.
 > - **Uji resmi sudah dijalankan** dengan Python 3.11.18 dan scikit-learn 1.6.1: `results/uji_fungsional.csv` lulus 10/10, dan `results/latency.csv` mencatat waktu total p50 15,4 ms serta p95 21,8 ms. Jika laptop demo berbeda, ulangi pengukuran latensi di laptop tersebut.
 
 ## 1. Apa yang sudah teruji dan yang belum
@@ -27,7 +27,7 @@ Agen menerima judul dan isi berita, lalu menghasilkan salah satu tindakan: **HOA
 | Kontribusi kata SVM | `src/explain.py` | Ya, dengan model asli | Jumlah kontribusi + intercept sama dengan `decision_function` model B |
 | LIME | `src/explain.py` | Ya | Berjalan pada skenario 10 uji fungsional dengan `lime` dari `requirements.txt` |
 | Antrean CSV | `src/batch.py` | Ya | Sesuai Desain Metode 2.8.2 |
-| Aplikasi Streamlit | `app/app.py` | Logika ya, tampilan **belum** | Diuji dengan modul streamlit tiruan, juga dengan model asli |
+| Aplikasi Streamlit | `app/app.py` (versi akhir oleh A, 23 Nov) | Ya | Logika diuji dengan modul streamlit tiruan dan data sintetis. Tampilan diuji dengan Streamlit asli (`AppTest`) dan model asli. Tampilan visual tetap dicek manual dengan `streamlit run app/app.py` |
 | Uji 10 skenario, latensi | `scripts/uji_fungsional.py`, `scripts/ukur_latensi.py` | Ya | Lulus 10/10. Latensi total p50 15,4 ms dan p95 21,8 ms dari 100 berita VALIDASI |
 
 Tes dan uji resmi dijalankan dengan Python 3.11.18 dan scikit-learn 1.6.1, sama dengan versi scikit-learn model B. **Peluang yang dihitung di luar 1.6.1 tidak boleh dilaporkan.** Semua angka resmi harus dihasilkan di laptop dengan `requirements.txt`.
@@ -137,7 +137,7 @@ Untuk berita yang diputuskan model, `similar` berisi hoaks lama terdekat sebagai
    - Mode A tidak memenuhi kriteria ≥ 99% untuk Kompas. Biaya mode C adalah 8 teks hoaks yang mengutip "kompas.com -". Perlu disepakati dengan A.
 4. **Regex kredit foto milik A** (`PHOTO`, dengan flag `(?i)`) juga menghapus kata biasa setelah nama fotografer, sampai 60 karakter. Contoh: "KOMPAS.com/ANDI PRATAMA hujan" ikut menghapus "hujan". Aplikasi meniru perilaku ini agar sama dengan data latih. Perbaikannya keputusan A, dan model harus dilatih ulang jika aturannya diubah.
 5. **Dataset V3.1 masih berstatus `V3.1_A2_PROVISIONAL`.** Ini tercatat di model card B dan ringkasan A2.
-6. **`src/evaluate.py` milik D belum ada di repo**, padahal skrip B mengimpornya.
+6. ~~`src/evaluate.py` milik D belum ada di repo.~~ **Selesai:** modul ada dan diverifikasi D1 (500 dari 501 angka B sama persis), lalu dibekukan untuk UJI.
 7. **Diagram "Page-1" di `Flowchart PSP.json` belum memuat lapisan hoaks serupa.** Diagram di laporan perlu mengikuti bagian 4 README ini.
 8. **τ_mirip = 0,90 didukung hanya 11 berita VALIDASI yang cocok** (semuanya HOAKS). Precision 11/11 belum cukup untuk membuktikan precision ≥ 0,99 secara statistik. Ini perlu ditulis D di bagian 4.3 laporan.
 
@@ -150,10 +150,10 @@ Untuk berita yang diputuskan model, `similar` berisi hoaks lama terdekat sebagai
 | `src/preprocess.py` | A (tahap V3) dan C (pembungkus) | Ada; tahap V3 salinan notebook EDA A |
 | `app/app.py` | C | Ada |
 | `scripts/build_language_rule.py`, `build_similar_index.py`, `uji_paritas_preprocess.py`, `uji_fungsional.py`, `ukur_latensi.py` | C | Ada |
-| `tests/` | C | 87 tes |
+| `tests/` | C (diperbarui D) | 123 tes |
 | `models/LinearSVM_calibrated_v31.joblib`, `models/model_card.json` | B | **Terpasang** (disalin dari repo B tanpa diubah) |
 | `models/language_rule.json`, `similar_index.joblib` | C | **Ada** (dari dataset V3.1; indeks 22 Nov, aturan bahasa dibangun ulang 23 Nov) |
 | `results/paritas_preprocess.csv`, `tau_similar_validasi.csv` | C | **Ada** (VALIDASI dan LATIH) |
 | `results/uji_fungsional.csv`, `latency.csv`, `latency_detail.csv` | C | **Ada** (23 Nov, Python 3.11.18, scikit-learn 1.6.1) |
-| `src/evaluate.py` | D | Belum diserahkan |
+| `src/evaluate.py`, `src/uji_lock.py` | D | Ada, dibekukan 23 Nov (`results/anggota_d/PEMBEKUAN_UJI.json`) |
 | `scripts/tune.py`, `run_experiments.py`, `calibrate.py` | B | Ada di repo sebagai `notebooks/anggota_b/scripts/B1–B3`, belum disalin ke sini |

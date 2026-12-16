@@ -101,7 +101,13 @@ def test_skrip_menolak_membaca_uji(dataset_csv):
 # ---------------------------------------------------------------------------
 # Uji asap app/app.py dengan modul streamlit TIRUAN.
 # Ini hanya memeriksa logika Python di app.py (Periksa, Jelaskan, CSV),
-# bukan tampilan. Tampilan harus dicek dengan `streamlit run app/app.py`.
+# bukan tampilan. Tampilan diperiksa oleh tes AppTest di bawahnya dan
+# secara manual dengan `streamlit run app/app.py`.
+#
+# Tiruan ini sengaja "toleran": fungsi streamlit yang tidak didaftarkan
+# (divider, expander, success, code, form, ...) otomatis menjadi perekam
+# yang juga bisa dipakai sebagai `with ...:`. Dengan begitu, perubahan
+# tampilan app.py tidak membuat tes ini gagal, selama logikanya benar.
 # ---------------------------------------------------------------------------
 def test_app_logika_dengan_streamlit_tiruan(models_dir, rows, monkeypatch):
     import functools
@@ -128,23 +134,23 @@ def test_app_logika_dengan_streamlit_tiruan(models_dir, rows, monkeypatch):
     def rec(name, ret=None):
         def f(*a, **k):
             calls.append((name, a[:1]))
-            return ret
+            return Ctx() if ret is None else ret
         return f
 
     st = types.ModuleType("streamlit")
-    for n in ["set_page_config", "title", "caption", "header", "subheader", "write", "markdown",
-              "metric", "warning", "error", "info", "dataframe", "download_button"]:
-        setattr(st, n, rec(n))
+    # Fungsi yang tidak didaftarkan di bawah -> perekam otomatis (PEP 562).
+    st.__getattr__ = lambda name: rec(name)
     st.stop = lambda: (_ for _ in ()).throw(Stop())
-    st.cache_resource = lambda **k: (lambda fn: fn)
-    st.spinner = lambda *a, **k: Ctx()
+    st.cache_resource = lambda *a, **k: (a[0] if a and callable(a[0]) else (lambda fn: fn))
+    st.cache_data = st.cache_resource
     st.sidebar = Ctx()
-    st.columns = lambda spec: [Ctx() for _ in (spec if isinstance(spec, list) else range(spec))]
+    st.columns = lambda spec, **k: [Ctx() for _ in (spec if isinstance(spec, (list, tuple)) else range(spec))]
     st.tabs = lambda names: [Ctx() for _ in names]
     st.session_state = {}
     st.text_input = rec("text_input", "Viral pesan berantai sebarkan vaksin")
     st.text_area = rec("text_area", "jembatan mengandung chip magnet segera bagikan kepada warga Malang sekarang")
-    st.button = rec("button", True)
+    st.form_submit_button = rec("form_submit_button", True)   # tombol "Analisis Berita"
+    st.button = rec("button", True)                           # tombol "Lihat Penjelasan Model"
     buf = io.StringIO()
     buf.write("judul,isi\n")
     for r in rows[:20]:
@@ -158,8 +164,43 @@ def test_app_logika_dengan_streamlit_tiruan(models_dir, rows, monkeypatch):
     monkeypatch.setitem(sys.modules, "streamlit", st)
 
     runpy.run_path(str(ROOT / "app" / "app.py"), run_name="__main__")
-    assert st.session_state["hasil"]["action"] in ("VALID", "HOAKS", "PERLU VERIFIKASI")
-    assert st.session_state["jelaskan"] is True
-    subs = [c[1][0] for c in calls if c[0] == "subheader"]
-    assert "Penjelasan" in subs and any(s.startswith("Antrean pemeriksaan") for s in subs)
+    # st.error juga dipakai app untuk label HOAKS, jadi yang dicek hanya pesan gagal.
+    gagal = [c for c in calls if c[0] == "error" and c[1] and "gagal" in str(c[1][0])]
+    assert not gagal, gagal
+    assert st.session_state["hasil_analisis"]["action"] in ("VALID", "HOAKS", "PERLU VERIFIKASI")
+    assert st.session_state["tampilkan_lime"] is True
+    subs = [c[1][0] for c in calls if c[0] == "subheader" and c[1]]
+    assert "Penjelasan Model" in subs and "Antrean Pemeriksaan" in subs
     assert any(c[0] == "download_button" for c in calls)
+
+
+# ---------------------------------------------------------------------------
+# Uji asap app/app.py dengan Streamlit ASLI (streamlit.testing AppTest) dan
+# model asli di folder models/. Tes ini menangkap kesalahan yang tidak
+# terlihat oleh tiruan di atas, misalnya fungsi atau argumen Streamlit yang
+# tidak ada di versi terpasang.
+# ---------------------------------------------------------------------------
+_MODEL_ASLI = ROOT / "models" / "LinearSVM_calibrated_v31.joblib"
+
+
+@pytest.mark.skipif(not _MODEL_ASLI.exists(), reason="Model asli belum ada di models/")
+def test_app_dengan_streamlit_asli():
+    testing = pytest.importorskip("streamlit.testing.v1")
+    at = testing.AppTest.from_file(str(ROOT / "app" / "app.py"), default_timeout=120)
+    at.run()
+    assert not at.exception, at.exception
+    assert [t.label for t in at.tabs] == ["Periksa Satu Berita", "Analisis Banyak Berita (CSV)"]
+
+    at.text_input[0].input("Viral pesan berantai vaksin mengandung chip magnet")
+    at.text_area[0].input(
+        "Beredar pesan berantai yang menyebut vaksin mengandung chip magnet yang "
+        "bisa dilacak satelit. Segera bagikan kepada keluarga dan teman sebelum dihapus.")
+    tombol = [b for b in at.button if b.label == "Analisis Berita"]
+    assert tombol, [b.label for b in at.button]
+    tombol[0].click().run()
+    assert not at.exception, at.exception
+    gagal = [e.value for e in at.error if "gagal" in str(e.value)]
+    assert not gagal, gagal
+    res = at.session_state["hasil_analisis"]
+    assert res["action"] in ("VALID", "HOAKS", "PERLU VERIFIKASI")
+    assert 0.0 <= res.get("p_hoaks", 0.0) <= 1.0

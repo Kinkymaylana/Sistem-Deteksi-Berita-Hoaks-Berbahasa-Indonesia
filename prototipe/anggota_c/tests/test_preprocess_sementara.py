@@ -59,10 +59,22 @@ def test_salinan_identik_dengan_notebook_anggota_a():
     src = "\n".join("".join(nb["cells"][6]["source"]).splitlines()[11:57])
     ns = {"re": re, "unicodedata": unicodedata}
     exec(src, ns)
-    for name in ["WORD_RE", "RE_PREFIX", "RE_PARTS", "RE_URL", "RE_HTML", "RE_CNN",
+    for name in ["WORD_RE", "RE_PARTS", "RE_URL", "RE_HTML", "RE_CNN",
                  "RE_KOMPAS", "RE_TEMPO", "RE_BOILER", "RE_GAMBAS"]:
         assert ns[name].pattern == getattr(P, name).pattern, name
     assert ns["POS"] == P.POS and ns["NEG"] == P.NEG
+    # RE_PREFIX dibangun dari TAGALT = sorted(POS | NEG, key=len). Urutan tag yang
+    # panjangnya SAMA ikut urutan set, yang berubah-ubah menurut PYTHONHASHSEED.
+    # Urutan itu tidak mengubah hasil pencocokan (dua tag berbeda dengan panjang
+    # sama tidak bisa cocok di posisi yang sama), jadi yang dibandingkan adalah
+    # isi TAGALT, urutan panjangnya, dan sisa pola di luar TAGALT.
+    tags_nb, tags_p = ns["TAGALT"].split("|"), P.TAGALT.split("|")
+    assert sorted(tags_nb) == sorted(tags_p), "TAGALT"
+    for tags in (tags_nb, tags_p):
+        lens = [len(t.replace("\\", "")) for t in tags]  # panjang sebelum re.escape
+        assert lens == sorted(lens, reverse=True), "TAGALT tidak urut panjang"
+    assert (ns["RE_PREFIX"].pattern.replace(ns["TAGALT"], "<TAG>")
+            == P.RE_PREFIX.pattern.replace(P.TAGALT, "<TAG>")), "RE_PREFIX"
     for s in ["[SALAH] a b", "Jakarta, CNN Indonesia -- x", "KOMPAS.com - y\nLIHAT JUGA: z", "a === = === b"]:
         for b in (False, True):
             assert ns["clean_piece"](s, body=b) == P.clean_piece(s, body=b)

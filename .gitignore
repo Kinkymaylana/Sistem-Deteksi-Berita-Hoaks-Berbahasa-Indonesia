@@ -1,0 +1,45 @@
+# =========================================================
+# .gitignore utama - Kelompok 5 PSP 2026GA
+# Aturan ini hanya berlaku untuk file BARU. File yang sudah
+# ter-commit (misalnya hasil di results/) tetap dilacak.
+# =========================================================
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- Lingkungan virtual dan rahasia ---
+.venv/
+venv/
+env/
+.env
+.env.*
+.streamlit/secrets.toml
+
+# --- Jupyter / Colab ---
+.ipynb_checkpoints/
+
+# --- Sistem operasi dan editor ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# --- Dataset (terlalu besar; unduh dari Google Drive, lihat README.md bagian 3) ---
+DATASET_*.csv
+prototipe/anggota_c/data/*.csv
+
+# --- Arsip hasil Colab (isi zip diekstrak dulu ke results/, zip-nya tidak di-commit) ---
+*.zip
+
+# --- Bobot dan checkpoint transformer (disimpan di Google Drive) ---
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.ckpt
+PSP_IndoBERT_Checkpoints_S2/

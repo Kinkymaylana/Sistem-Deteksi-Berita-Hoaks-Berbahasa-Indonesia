@@ -139,11 +139,14 @@ def main():
     parser.add_argument('--e2-out', default=str(BASE_DIR / 'results' / 'e2_temporal_analysis.csv'))
     parser.add_argument('--title-out', default=str(BASE_DIR / 'results' / 'title_only_analysis.csv'))
     parser.add_argument('--e4-out', default=str(BASE_DIR / 'results' / 'e4_length_control_analysis.csv'))
+    parser.add_argument('--nb-alpha', type=float, default=1.0,
+                        help='alpha ComplementNB. Bawaan 1.0 = hasil B2 yang sudah ter-commit; '
+                             'hasil tuning B1 (V3.1) memilih 0.1.')
     args = parser.parse_args()
 
     df = load_dataset(args.data)
     models = [
-        ('ComplementNB', {'alpha': 1.0}),
+        ('ComplementNB', {'alpha': args.nb_alpha}),
         ('LinearSVM', {'C': 1.0})
     ]
 

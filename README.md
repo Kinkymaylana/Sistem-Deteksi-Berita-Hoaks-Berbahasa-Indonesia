@@ -1,6 +1,8 @@
-# Sistem-Deteksi-Berita-Hoaks-Berbahasa-Indonesia
+# Sistem Deteksi Berita Hoaks Berbahasa Indonesia
 
 **Agen hibrida untuk mendeteksi berita hoaks berbahasa Indonesia, dengan evaluasi *shortcut learning*.**
+
+Capstone Project mata kuliah **Pengantar Sistem Pintar (PSP) 2026GA**, Magister Ilmu Komputer, Fakultas Ilmu Komputer, Universitas Brawijaya. Dosen pengampu: Dr.Eng. Fitra Abdurrachman Bachtiar, S.T., M.Eng. Dikerjakan oleh **Kelompok 5**.
 
 Sistem ini membaca sebuah berita (judul dan isi), lalu memberi salah satu dari tiga keputusan: **HOAKS**, **VALID**, atau **PERLU VERIFIKASI**. Keputusan disertai peluang hoaks yang terkalibrasi, alasan, hoaks lama yang mirip, dan penjelasan kata-kata yang paling berpengaruh.
 
@@ -101,26 +103,9 @@ Semua penyetelan dilakukan di VALIDASI. **Data UJI dikunci** dan hanya dibuka sa
 
 Sistem dibangun sebagai **agen tunggal dengan arsitektur hibrida empat lapisan**: lapisan reaktif yang cepat ditambah lapisan deliberatif yang mempertimbangkan biaya keputusan.
 
-```mermaid
-flowchart LR
-    IN["Masukan:<br/>judul + isi berita"] --> L0
-    L0["L0 Persepsi<br/>pembersihan V3.1"] --> L1a
-    subgraph L1["L1 Reaktif"]
-        L1a{"scope_guard<br/>kurang dari 8 kata atau<br/>bukan bahasa Indonesia?"}
-        L1b{"find_similar<br/>kemiripan ≥ 0,90<br/>dengan hoaks lama?"}
-    end
-    L1a -- ya --> PV["PERLU VERIFIKASI"]
-    L1a -- tidak --> L1b
-    L1b -- ya --> HX["HOAKS<br/>+ hoaks pembanding"]
-    L1b -- tidak --> L2
-    subgraph L2["L2 Deliberatif"]
-        M["TF-IDF + LinearSVM<br/>terkalibrasi Platt → p"] --> D{"Aturan Chow<br/>berbasis biaya"}
-    end
-    D -- "p ≤ 0,20" --> V["VALID"]
-    D -- "p ≥ 0,50" --> H["HOAKS"]
-    D -- "di antaranya" --> PV
-    V & H & HX & PV --> L3["L3 Aktuator (Streamlit)<br/>label, peluang, alasan,<br/>tombol Jelaskan (SVM + LIME),<br/>antrean CSV"]
-```
+![Arsitektur agen hibrida empat lapisan](dokumentasi/gambar/arsitektur_agen.png)
+
+*Sumber gambar: [`dokumentasi/gambar/arsitektur_agen.dot`](dokumentasi/gambar/arsitektur_agen.dot) (Graphviz). Ubah file `.dot`, lalu buat ulang gambarnya dengan `dot -Tpng -Gdpi=170 arsitektur_agen.dot -o arsitektur_agen.png`.*
 
 **Ambang keputusan** diturunkan dari biaya kesalahan, bukan dipilih manual: hoaks lolos C_FN = 5, berita asli dituduh hoaks C_FP = 2, diserahkan ke manusia C_R = 1. Dengan aturan Chow, τ_rendah = C_R/C_FN = 0,20 dan τ_tinggi = 1 − C_R/C_FP = 0,50.
 
@@ -209,6 +194,8 @@ Aplikasi terbuka di `http://localhost:8501`, dengan dua tab:
 python -m pytest tests -q
 ```
 
+Hasil yang diharapkan: **123 passed**. Tes memakai data sintetis, kecuali tes aplikasi dengan Streamlit asli yang memakai model di `models/`.
+
 ### 6.4 Mereproduksi eksperimen
 
 Eksperimen dijalankan di **Google Colab** dengan dataset V3.1 dari Drive. Buka notebook di Colab, isi `DATASET_PATH`, lalu pilih *Runtime → Run all*.
@@ -217,19 +204,21 @@ Eksperimen dijalankan di **Google Colab** dengan dataset V3.1 dari Drive. Buka n
 |---|---|---|
 | Pembersihan V3.1, kesetaraan preprocessing | `notebooks/anggota_a/A2_…`, `A3_…` | `results/anggota_a/` |
 | E3 fitur gaya | `notebooks/anggota_a/A4_E3_Fitur_Gaya.ipynb` | `results/anggota_a/E3_*` |
-| E4 kontrol panjang | `notebooks/anggota_a/A5_E4_Kontrol_Panjang*.ipynb` | `results/anggota_a/E4_*` |
+| E4 kontrol panjang | `notebooks/anggota_a/A5_E4_Kontrol_Panjang.ipynb` | `results/anggota_a/E4_*` |
 | Tuning, E1, E2, judul saja, kalibrasi | `notebooks/anggota_b/scripts/B1_tune.py`, `B2_run_experiments.py`, `B3_calibrate.py` | `results/anggota_b/B1_*`, `B2_*`, `B3_*` |
 | IndoBERT | `notebooks/anggota_b/B5_INDOBERT_FINETUNE_COLAB.ipynb` (GPU) | `results/anggota_b/B5_*`, `experiments_indobert_*` |
 | Verifikasi modul evaluasi | `notebooks/anggota_d/D1_Verifikasi_Evaluate.ipynb` | `results/anggota_d/D1_*` |
 | Evaluasi agen di VALIDASI | `notebooks/anggota_d/D3_Evaluasi_Agen.ipynb` | `results/anggota_d/D3_*` |
 | Pembekuan dan UJI final | `notebooks/anggota_d/D4_UJI_Final.ipynb` | `results/anggota_d/D4_*`, `uji_log.csv` |
 
-Skrip B dijalankan dari root repo dengan `PYTHONPATH` diarahkan ke prototipe:
+Skrip B dijalankan dari root repo dengan `PYTHONPATH` diarahkan ke prototipe. Nilai bawaan `--data` dan `--text-col` masih V3, jadi selalu isi keduanya. Gunakan `--nb-alpha 0.1` untuk ComplementNB hasil tuning:
 
 ```bash
 PYTHONPATH=prototipe/anggota_c python notebooks/anggota_b/scripts/B2_run_experiments.py \
-  --data <CSV V3.1> --text-col text_clean_v31 --data-version V3.1_A2_PROVISIONAL
+  --data <CSV V3.1> --text-col text_clean_v31 --data-version V3.1_A2_PROVISIONAL --nb-alpha 0.1
 ```
+
+Jalur keluaran lengkap ada di [`notebooks/anggota_b/README.md`](notebooks/anggota_b/README.md).
 
 **UJI sudah dibuka dan tidak boleh dijalankan ulang.** Untuk melihat status kuncinya:
 ```bash
@@ -348,7 +337,7 @@ Agen utuh di UJI: *coverage* 0,984, ECE 0,0023, latensi p50 20 ms / p95 29 ms (C
 
 | Peran | Nama | NIM | Tanggung jawab utama |
 |---|---|---|---|
-| **C — Prototipe** | Kinky Maylana Prakoso | 2646000122 | Agen 4 lapisan, aturan bahasa, indeks hoaks serupa, penjelasan, uji fungsional, latensi |
+| Perwakilan, **C — Prototipe** | Kinky Maylana Prakoso | 2646000122 | Agen 4 lapisan, aturan bahasa, indeks hoaks serupa, penjelasan, uji fungsional, latensi |
 | **A — Data** | Bintang Ula Nur Maghfiroh | 2646000104 | EDA, pembersihan V3.1, audit kesetaraan preprocessing, E3 fitur gaya, aplikasi Streamlit versi akhir |
 | **B — Model** | Fayza Avieninda | 2646000120 | Tuning, E1/E2/judul saja, kalibrasi Platt, statistik token, fine-tuning IndoBERT, draf laporan evaluasi |
 | **D — Evaluasi** | Lovely Ito Panjaitan | 2646000118 | E4 kontrol panjang, modul evaluasi bersama dan verifikasi, kunci UJI, evaluasi agen, UJI final |
@@ -361,6 +350,7 @@ Agen utuh di UJI: *coverage* 0,984, ECE 0,0023, latensi p50 20 ms / p95 29 ms (C
 |---|---|
 | Folder proyek (proposal, desain teknis, laporan per tahap, slide) | [Google Drive Kelompok 5](https://drive.google.com/drive/folders/1hgdbvI4sKahXzLR-TY0mFeUbIYye2bG6?usp=sharing) |
 | Laporan evaluasi dan pengujian (Tahap 4, draf) | [`dokumentasi/4. Laporan Evaluasi dan Pengujian Sistem.docx`](dokumentasi/) |
+| Detail notebook dan hasil per anggota | [`notebooks/anggota_a/`](notebooks/anggota_a/README.md), [`notebooks/anggota_b/`](notebooks/anggota_b/README.md), [`results/anggota_a/`](results/anggota_a/README.md), [`results/anggota_b/`](results/anggota_b/README.md) |
 | Detail evaluasi Anggota D (D1–D4) | [`scripts/anggota_d/README.md`](scripts/anggota_d/README.md) |
 | Detail prototipe | [`prototipe/anggota_c/README.md`](prototipe/anggota_c/README.md) |
 
